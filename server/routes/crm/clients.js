@@ -8,6 +8,7 @@ import { V, CLIENT_STATUSES, OPEN_FOLLOW_UP_STATUSES } from '../../constants/crm
 import {
   route, actor, clean, normalizeMoney, notFound, HttpError, logActivity, labelOf,
   idParam, requiredText, optionalText, oneOf, dateField, moneyField, emailField, phoneField, searchQuery,
+  blockingDependents, blockedByDependents,
 } from './shared.js';
 import { MONEY_COLS } from './finance.js';
 
@@ -415,6 +416,59 @@ clientsRouter.delete('/clients/:id', idParam(), handleValidation,
 
 clientsRouter.post('/clients/:id/restore', idParam(), handleValidation,
   route('client restore', (req, res) => setArchived(req, res, false)));
+
+/* ── Permanent delete (clients created by mistake) ───────────────────────────
+   Archiving stays the normal way to retire a real client; this is for a record
+   that should never have been created.
+
+   Blocked by anything with independent meaning — projects, events, payments,
+   costs and follow-ups. Those are either money or scheduled work, and none of
+   them is destroyed as a side effect of removing a client.
+
+   Two tables are removed with the client rather than blocking it, because they
+   describe only this client and nothing else can reference them: its notes and
+   its activity entries. The activity rows are not optional — every client gets
+   a `client.created` entry on insert, and activity_log.client_id is RESTRICT,
+   so leaving them would make deletion impossible by construction. A final
+   entry with client_id NULL keeps the deletion itself on the record. */
+clientsRouter.delete(
+  '/clients/:id/permanent',
+  idParam(),
+  handleValidation,
+  route('client delete', async (req, res) => {
+    await withTransaction(async tx => {
+      const client = await tx.queryOne(
+        'SELECT id, full_name FROM clients WHERE id = ? FOR UPDATE',
+        [req.params.id],
+      );
+      if (!client) throw notFound('Client');
+
+      const blockers = await blockingDependents(tx, client.id, [
+        { table: 'projects',        column: 'client_id', one: 'project',        many: 'projects' },
+        { table: 'cardhub_events',  column: 'client_id', one: 'CardHub event',  many: 'CardHub events' },
+        { table: 'client_payments', column: 'client_id', one: 'payment',        many: 'payments' },
+        { table: 'expenses',        column: 'client_id', one: 'recorded cost',  many: 'recorded costs' },
+        { table: 'follow_ups',      column: 'client_id', one: 'follow-up',      many: 'follow-ups' },
+      ]);
+      if (blockers.length) {
+        throw blockedByDependents('customer', blockers,
+          'Remove those first, or archive the customer instead to keep everything.');
+      }
+
+      // Order matters: children before the parent, all inside one transaction.
+      await tx.query('DELETE FROM client_notes WHERE client_id = ?', [client.id]);
+      await tx.query('DELETE FROM activity_log WHERE client_id = ?', [client.id]);
+      await tx.query('DELETE FROM clients WHERE id = ?', [client.id]);
+
+      await logActivity(tx, {
+        clientId: null, entityType: 'client', entityId: client.id,
+        action: 'client.deleted', req,
+        description: `Customer permanently deleted: ${client.full_name} (#${client.id})`,
+      });
+    });
+    res.json({ success: true });
+  }),
+);
 
 // ── Notes (append-only history) ──────────────────────────────────────────────
 clientsRouter.post(

@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { FiPlus, FiTrendingDown, FiCalendar, FiBriefcase, FiHome } from 'react-icons/fi';
+import { FiPlus, FiTrendingDown, FiCalendar, FiBriefcase, FiHome, FiTrash2 } from 'react-icons/fi';
 import AdminLayout from '../AdminLayout';
 import { API } from '../../../config/api';
-import { useApi, useCrmOptions, useDialog, useQueryFilters } from '../../../hooks/useCrm';
+import { useApi, useCrmOptions, useDialog, useMutation, useQueryFilters } from '../../../hooks/useCrm';
 import { formatDate, formatTZS, formatTZSCompact, labelFor, qs, SW } from '../../../utils/crm';
 import {
-  Badge, DataView, FilterTabs, MetricBar, Pagination, SearchBox, Select, Toolbar,
+  Badge, ConfirmDialog, DataView, FilterTabs, MetricBar, Pagination, SearchBox, Select, Toolbar,
 } from '../../../components/admin/crm/ui';
 import ExpenseForm, { VoidExpenseForm } from '../../../components/admin/crm/ExpenseForm';
 
@@ -29,6 +29,7 @@ export default function AdminExpenses() {
   const { options } = useCrmOptions();
   const [f, update] = useQueryFilters({ search: '', type: '', category: '', from: '', to: '', voided: '' });
   const { dialog, open, close } = useDialog();
+  const removal = useMutation();
 
   const { data, loading, error, reload } = useApi(`${API.expenses}${qs({
     search: f.search, type: f.type, category: f.category, from: f.from, to: f.to,
@@ -155,14 +156,27 @@ export default function AdminExpenses() {
                       </td>
                       <td className="crm-money crm-strong">{formatTZS(x.amount)}</td>
                       <td>
-                        {x.voided_at
-                          ? <span title={x.void_reason}><Badge value="cancelled" label="Voided" /></span>
-                          : (
-                            <div className="crm-row-actions">
-                              <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('edit', x)}>Edit</button>
-                              <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('void', x)}>Void</button>
-                            </div>
-                          )}
+                        <div className="crm-row-actions">
+                          {x.voided_at
+                            ? <span title={x.void_reason}><Badge value="cancelled" label="Voided" /></span>
+                            : (
+                              <>
+                                <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('edit', x)}>Edit</button>
+                                <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('void', x)}>Void</button>
+                              </>
+                            )}
+                          {/* Available on voided rows too: a cost entered by
+                              mistake is usually voided first, then removed. */}
+                          <button
+                            type="button"
+                            className="crm-btn crm-btn-ghost crm-btn-sm crm-btn-icon crm-text-red"
+                            onClick={() => open('delete', x)}
+                            title={`Permanently delete ${x.title}`}
+                            aria-label={`Permanently delete ${x.title}`}
+                          >
+                            <FiTrash2 size={14} aria-hidden="true" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -185,14 +199,25 @@ export default function AdminExpenses() {
                     <span>{labelFor(options?.expense_categories, x.category)}</span>
                     <span>{formatDate(x.expense_date)}</span>
                   </div>
-                  {x.voided_at
-                    ? <div className="crm-card-meta"><Badge value="cancelled" label="Voided" /> <span className="crm-text-red">{x.void_reason}</span></div>
-                    : (
-                      <div className="crm-card-actions">
+                  {x.voided_at && (
+                    <div className="crm-card-meta"><Badge value="cancelled" label="Voided" /> <span className="crm-text-red">{x.void_reason}</span></div>
+                  )}
+                  <div className="crm-card-actions">
+                    {!x.voided_at && (
+                      <>
                         <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('edit', x)}>Edit</button>
                         <button type="button" className="crm-btn crm-btn-ghost crm-btn-sm" onClick={() => open('void', x)}>Void</button>
-                      </div>
+                      </>
                     )}
+                    <button
+                      type="button"
+                      className="crm-btn crm-btn-ghost crm-btn-sm crm-text-red"
+                      onClick={() => open('delete', x)}
+                      aria-label={`Permanently delete ${x.title}`}
+                    >
+                      <FiTrash2 size={14} aria-hidden="true" /> Delete
+                    </button>
+                  </div>
                 </li>
               );
             })}
@@ -204,6 +229,25 @@ export default function AdminExpenses() {
       {dialog?.type === 'new' && <ExpenseForm options={options} onClose={close} onSaved={done} />}
       {dialog?.type === 'edit' && <ExpenseForm expense={dialog.item} options={options} onClose={close} onSaved={done} />}
       {dialog?.type === 'void' && <VoidExpenseForm expense={dialog.item} onClose={close} onSaved={done} />}
+
+      {dialog?.type === 'delete' && (
+        <ConfirmDialog
+          open
+          danger
+          title="Permanently delete this expense?"
+          message={`This action cannot be undone. ${dialog.item.title} (${formatTZS(dialog.item.amount)}) will be permanently removed and will no longer appear in any total or report.`}
+          confirmLabel="Permanently Delete"
+          busy={removal.busy}
+          error={removal.error}
+          onClose={() => { removal.reset(); close(); }}
+          onConfirm={async () => {
+            try {
+              await removal.run(`${API.expenses}/${dialog.item.id}/permanent`, { method: 'DELETE' });
+              done();
+            } catch { /* surfaced in the dialog */ }
+          }}
+        />
+      )}
     </AdminLayout>
   );
 }

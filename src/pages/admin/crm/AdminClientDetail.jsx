@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   FiArrowLeft, FiPhone, FiMail, FiMessageCircle, FiEdit2, FiCalendar, FiMessageSquare, FiPlus,
-  FiArchive, FiRotateCcw, FiGift, FiBriefcase, FiTrendingDown,
+  FiArchive, FiRotateCcw, FiGift, FiBriefcase, FiTrendingDown, FiTrash2,
 } from 'react-icons/fi';
 import AdminLayout from '../AdminLayout';
 import { API } from '../../../config/api';
@@ -24,12 +24,14 @@ import {
 
 export default function AdminClientDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { options } = useCrmOptions();
   const { data, loading, error, reload } = useApi(`${API.clients}/${id}`);
   const [f, update] = useQueryFilters({ tab: 'overview' });
   const { dialog, open, close } = useDialog();
   const statusMutation = useMutation();
   const archiveMutation = useMutation();
+  const deleteMutation = useMutation();
   const noteRef = useRef(null);
 
   const client = data?.data;
@@ -131,6 +133,7 @@ export default function AdminClientDetail() {
                   !archived && { label: 'Add CardHub event', icon: FiGift, onClick: () => open('newEvent') },
                   !archived && { label: 'Add expense', icon: FiTrendingDown, onClick: () => open('expense') },
                   { label: archived ? 'Restore client' : 'Archive client', icon: archived ? FiRotateCcw : FiArchive, danger: !archived, onClick: () => open('archive') },
+                  { label: 'Delete permanently', icon: FiTrash2, danger: true, onClick: () => open('delete') },
                 ]} />
                 {!archived && (
                   <label className="crm-status-control">
@@ -326,6 +329,26 @@ export default function AdminClientDetail() {
           {dialog?.type === 'expense' && <ExpenseForm client={client} options={options} onClose={close} onSaved={done} />}
           {dialog?.type === 'editExpense' && <ExpenseForm expense={dialog.item} client={client} options={options} onClose={close} onSaved={done} />}
           {dialog?.type === 'voidExpense' && <VoidExpenseForm expense={dialog.item} onClose={close} onSaved={done} />}
+          {dialog?.type === 'delete' && (
+            <ConfirmDialog
+              open
+              danger
+              title="Permanently delete this customer?"
+              message={`This action cannot be undone. ${client.full_name} will be permanently removed, along with their notes and history. If they have any projects, events, payments, costs or follow-ups, the deletion will be refused and nothing will change — archive them instead.`}
+              confirmLabel="Permanently Delete"
+              busy={deleteMutation.busy}
+              error={deleteMutation.error}
+              onClose={() => { deleteMutation.reset(); close(); }}
+              onConfirm={async () => {
+                try {
+                  await deleteMutation.run(`${API.clients}/${client.id}/permanent`, { method: 'DELETE' });
+                  close();
+                  // The record is gone; there is no detail page left to show.
+                  navigate('/admin/clients', { replace: true });
+                } catch { /* surfaced in the dialog */ }
+              }}
+            />
+          )}
           {dialog?.type === 'archive' && (
             <ConfirmDialog
               open

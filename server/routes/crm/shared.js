@@ -141,6 +141,39 @@ export function logActivity(tx, { clientId, entityType, entityId, action, descri
   );
 }
 
+/* ── Permanent deletion guards ──────────────────────────────────────────────
+   Every foreign key in this schema is ON DELETE RESTRICT, so the database
+   already refuses to orphan a dependent row. These helpers check the same
+   relationships up front so the admin gets a sentence explaining what is in
+   the way, instead of a generic failure — and so nothing is ever half-deleted.
+   Table and column names are fixed literals here; only ids are parameterized. */
+
+/**
+ * Counts rows that block deletion of a parent record.
+ * `checks` entries are { table, column, one, many } with literal identifiers.
+ * Returns a human list such as ['2 projects', '1 payment'], or [] when clear.
+ */
+export async function blockingDependents(tx, id, checks) {
+  const found = [];
+  for (const { table, column, one, many, where = '' } of checks) {
+    const row = await tx.queryOne(
+      `SELECT COUNT(*) AS n FROM ${table} WHERE ${column} = ?${where ? ` AND ${where}` : ''}`,
+      [id],
+    );
+    const n = Number(row?.n || 0);
+    if (n > 0) found.push(`${n} ${n === 1 ? one : many}`);
+  }
+  return found;
+}
+
+/** ['2 projects', '1 event', '3 payments'] -> "2 projects, 1 event and 3 payments" */
+export const listPhrase = parts =>
+  parts.length <= 1 ? (parts[0] || '') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+
+/** 409 with a sentence the admin can act on, used when dependents exist. */
+export const blockedByDependents = (what, parts, advice) =>
+  new HttpError(409, `This ${what} still has ${listPhrase(parts)}. ${advice}`);
+
 /** Loads a non-archived client inside a transaction, or throws 404/422. */
 export async function requireClient(tx, clientId, { field } = {}) {
   const client = await tx.queryOne(

@@ -265,6 +265,40 @@ expensesRouter.post(
   }),
 );
 
+/* ── Permanent delete (mistakes only) ────────────────────────────────────────
+   Voiding stays the normal way to retire a real cost: the row is kept and
+   excluded from every total. This removes a row that should never have
+   existed. It is safe to do so because no table references expenses — the
+   expense is a leaf — and because every expense figure in this module is a
+   live SUM over `voided_at IS NULL`, with no stored aggregate to repair.
+   The activity entry is written with the expense's own id before the row
+   goes, so the client's history still records that the cost was removed. */
+expensesRouter.delete(
+  '/expenses/:id/permanent',
+  idParam(),
+  handleValidation,
+  route('expense delete', async (req, res) => {
+    await withTransaction(async tx => {
+      const expense = await tx.queryOne(
+        'SELECT id, client_id, title, amount, category FROM expenses WHERE id = ? FOR UPDATE',
+        [req.params.id],
+      );
+      if (!expense) throw notFound('Expense');
+
+      await tx.query('DELETE FROM expenses WHERE id = ?', [expense.id]);
+
+      if (expense.client_id) {
+        await logActivity(tx, {
+          clientId: expense.client_id, entityType: 'expense', entityId: expense.id,
+          action: 'expense.deleted', req,
+          description: `Cost permanently deleted: ${describe(expense)}`,
+        });
+      }
+    });
+    res.json({ success: true });
+  }),
+);
+
 // ── Summary (totals only, for widgets) ───────────────────────────────────────
 expensesRouter.get(
   '/expenses-summary',

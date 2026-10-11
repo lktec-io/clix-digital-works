@@ -1,6 +1,7 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   FiArrowLeft, FiEdit2, FiPlus, FiTruck, FiPhone, FiMail, FiMessageCircle, FiArchive, FiRotateCcw, FiTrendingDown,
+  FiTrash2,
 } from 'react-icons/fi';
 import AdminLayout from '../AdminLayout';
 import { API } from '../../../config/api';
@@ -19,11 +20,13 @@ const CLOSED = ['event_completed', 'cancelled'];
 
 export default function AdminCardHubEventDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { options } = useCrmOptions();
   const { data, loading, error, reload } = useApi(`${API.cardhubEvents}/${id}`);
   const { dialog, open, close } = useDialog();
   const status = useMutation();
   const archive = useMutation();
+  const removal = useMutation();
 
   const event = data?.data;
   const today = data?.today || options?.today;
@@ -93,6 +96,7 @@ export default function AdminCardHubEventDetail() {
                 <MoreMenu items={[
                   !archived && { label: 'Edit event', icon: FiEdit2, onClick: () => open('edit') },
                   { label: archived ? 'Restore event' : 'Archive event', icon: archived ? FiRotateCcw : FiArchive, danger: !archived, onClick: () => open('archive') },
+                  { label: 'Delete permanently', icon: FiTrash2, danger: true, onClick: () => open('delete') },
                 ]} />
                 {!archived && (
                   <label className="crm-status-control">
@@ -185,6 +189,26 @@ export default function AdminCardHubEventDetail() {
       {event && dialog?.type === 'expense' && <ExpenseForm event={event} options={options} onClose={close} onSaved={done} />}
       {event && dialog?.type === 'editExpense' && <ExpenseForm expense={dialog.item} event={event} options={options} onClose={close} onSaved={done} />}
       {dialog?.type === 'voidExpense' && <VoidExpenseForm expense={dialog.item} onClose={close} onSaved={done} />}
+      {event && dialog?.type === 'delete' && (
+        <ConfirmDialog
+          open
+          danger
+          title="Permanently delete this event?"
+          message={`This action cannot be undone. ${event.event_name} will be permanently removed. If any payment or cost has been recorded against it, the deletion will be refused and nothing will change — archive the event instead.`}
+          confirmLabel="Permanently Delete"
+          busy={removal.busy}
+          error={removal.error}
+          onClose={() => { removal.reset(); close(); }}
+          onConfirm={async () => {
+            try {
+              await removal.run(`${API.cardhubEvents}/${event.id}/permanent`, { method: 'DELETE' });
+              close();
+              // The record is gone; fall back to the events list.
+              navigate('/admin/cardhub/events', { replace: true });
+            } catch { /* surfaced in the dialog */ }
+          }}
+        />
+      )}
       {event && dialog?.type === 'archive' && (
         <ConfirmDialog
           open

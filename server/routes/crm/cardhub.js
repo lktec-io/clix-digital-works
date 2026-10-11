@@ -10,6 +10,7 @@ import {
 import {
   route, clean, normalizeMoney, toCents, notFound, HttpError, logActivity, labelOf, requireClient, actor,
   idParam, requiredText, optionalText, oneOf, dateField, moneyField, optionalCount, searchQuery,
+  blockingDependents, blockedByDependents,
 } from './shared.js';
 import { MONEY_COLS, lockParent, insertPayment, assertPriceCoversPaid } from './finance.js';
 import { paymentRules, paymentValues } from './projects.js';
@@ -316,6 +317,47 @@ cardhubRouter.delete('/cardhub/events/:id', idParam(), handleValidation,
   route('cardhub event archive', (req, res) => setEventArchived(req, res, true)));
 cardhubRouter.post('/cardhub/events/:id/restore', idParam(), handleValidation,
   route('cardhub event restore', (req, res) => setEventArchived(req, res, false)));
+
+/* ── Permanent delete (events created by mistake) ────────────────────────────
+   Archiving remains the normal way to retire a real event. This removes an
+   event that should not exist, and only when nothing of value hangs off it:
+   a payment or a cost recorded against the event is money, and money is never
+   deleted as a side effect. Both are checked up front so the admin is told
+   what is in the way; the RESTRICT foreign keys are the backstop, not the
+   plan. Deleting the event does not touch the client's history — the entry
+   below records the removal. */
+cardhubRouter.delete(
+  '/cardhub/events/:id/permanent',
+  idParam(),
+  handleValidation,
+  route('cardhub event delete', async (req, res) => {
+    await withTransaction(async tx => {
+      const event = await tx.queryOne(
+        'SELECT id, client_id, event_name FROM cardhub_events WHERE id = ? FOR UPDATE',
+        [req.params.id],
+      );
+      if (!event) throw notFound('CardHub event');
+
+      const blockers = await blockingDependents(tx, event.id, [
+        { table: 'client_payments', column: 'cardhub_event_id', one: 'payment', many: 'payments' },
+        { table: 'expenses',        column: 'cardhub_event_id', one: 'recorded cost', many: 'recorded costs' },
+      ]);
+      if (blockers.length) {
+        throw blockedByDependents('event', blockers,
+          'Remove or re-link those first, or archive the event instead to keep its history.');
+      }
+
+      await tx.query('DELETE FROM cardhub_events WHERE id = ?', [event.id]);
+
+      await logActivity(tx, {
+        clientId: event.client_id, entityType: 'cardhub_event', entityId: event.id,
+        action: 'cardhub_event.deleted', req,
+        description: `Event permanently deleted: ${event.event_name}`,
+      });
+    });
+    res.json({ success: true });
+  }),
+);
 
 // ── Payments ─────────────────────────────────────────────────────────────────
 cardhubRouter.post(
