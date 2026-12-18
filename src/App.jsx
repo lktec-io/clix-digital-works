@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 
 import ErrorBoundary          from './components/ErrorBoundary';
 import LoadingScreen          from './components/LoadingScreen';
@@ -88,7 +88,12 @@ function AppRoutes() {
           <Route path="/admin/cardhub/customers" element={<AdminGuard><AdminClients mode="cardhub" /></AdminGuard>} />
         </Routes>
       ) : (
-        <>
+        /* `.site` scopes every public-only style refinement (global.css →
+           "PUBLIC SITE LAYER"), so the redesign cannot reach the admin CRM,
+           which shares the base primitives. It is a plain block wrapper: it
+           creates no stacking context, so the fixed layers below behave as
+           they did when they were direct children of #root. */
+        <div className="site">
           {/* Public-site chrome only.
               These are fixed, full-viewport layers. `.tech-bg` in particular is
               opaque and positioned (z-index 0), so anything static painted in
@@ -123,7 +128,7 @@ function AppRoutes() {
           <Footer />
           <ScrollToTop />
           <QuoteModal />
-        </>
+        </div>
       )}
     </>
   );
@@ -147,15 +152,19 @@ export default function App() {
      site is painted and interactive the instant the overlay lifts. */
   return (
     <ErrorBoundary>
-      <AdminAuthProvider>
-        <QuoteModalProvider>
-          <Router>
-            <AppRoutes />
-          </Router>
-        </QuoteModalProvider>
-      </AdminAuthProvider>
+      {/* reducedMotion="user": every Framer animation honours the OS
+          "reduce motion" setting — transforms are dropped, opacity kept. */}
+      <MotionConfig reducedMotion="user">
+        <AdminAuthProvider>
+          <QuoteModalProvider>
+            <Router>
+              <AppRoutes />
+            </Router>
+          </QuoteModalProvider>
+        </AdminAuthProvider>
 
-      {booting && <LoadingScreen onComplete={() => setBooting(false)} />}
+        {booting && <LoadingScreen onComplete={() => setBooting(false)} />}
+      </MotionConfig>
     </ErrorBoundary>
   );
 }

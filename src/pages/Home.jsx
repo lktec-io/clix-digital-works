@@ -9,6 +9,7 @@ import Process from '../sections/Process';
 import Testimonials from '../sections/Testimonials';
 import BlogPreview from '../sections/BlogPreview';
 import Contact from '../sections/Contact';
+import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
 import { buildBreadcrumbs } from '../utils/seo';
 
@@ -16,12 +17,17 @@ const BREADCRUMB_SCHEMA = buildBreadcrumbs([
   { name: 'Home', path: '/' },
 ]);
 
+/* Rhythm: dark hero → light services → dark work → light industries →
+   dark capabilities → light "why" → dark process → light reviews →
+   dark articles → CTA → light contact. Light and dark alternate so each
+   section reads as its own chapter. */
 export default function Home() {
   return (
-    <motion.main
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
     >
       <SEO
         title="Software &amp; App Development, Tanzania"
@@ -30,15 +36,16 @@ export default function Home() {
         schema={BREADCRUMB_SCHEMA}
       />
       <Hero />
-      <Services />
+      <Services compact />
+      <Portfolio compact />
       <Solutions />
-      <WhyChooseUs />
       <TechStack />
-      <Portfolio />
+      <WhyChooseUs />
       <Process />
       <Testimonials />
       <BlogPreview />
+      <CtaBand />
       <Contact />
-    </motion.main>
+    </motion.div>
   );
 }

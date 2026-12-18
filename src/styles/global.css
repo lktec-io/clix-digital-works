@@ -1,5 +1,6 @@
-/* Nunito is loaded via <link> in index.html for better Core Web Vitals */
+/* Fonts are loaded via <link> in index.html (one request, display=swap). */
 @import './variables.css';
+@import './forms.css';
 
 *, *::before, *::after {
   margin: 0;
@@ -8,10 +9,9 @@
 }
 
 /* ===== GLOBAL TYPOGRAPHY ENFORCEMENT =====
-   Every text surface resolves to Nunito via --font-primary. Form controls and
-   buttons are listed explicitly because UA stylesheets do not inherit font
-   from body. Monospace exceptions (.eyebrow, .mono, .code-line) intentionally
-   override this below — they carry the technical register. */
+   Text resolves through the font tokens. Form controls and buttons are listed
+   explicitly because UA stylesheets do not inherit font from body. Monospace
+   exceptions (.eyebrow, .mono …) override this below. */
 body,
 h1, h2, h3, h4, h5, h6,
 p, span, li, a, label, blockquote, figcaption,
@@ -49,6 +49,35 @@ body {
 
 body.loading {
   overflow: hidden;
+}
+
+/* ===== ADMIN ISOLATION =====
+   The CRM shares this stylesheet's element rules and primitives (.btn,
+   .glass-card, form controls). It pins its own colours and radii in
+   admin.css; the public redesign also changed the font and a few depth
+   tokens, so those are pinned back here to the values the admin was signed
+   off with. Nothing visible in /admin changes. */
+.admin-app,
+.admin-login-page,
+.crm-modal-backdrop {
+  --font-primary: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-primary);
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'JetBrains Mono',
+               Consolas, 'Liberation Mono', monospace;
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent-bright: #6098FF;
+  --accent-line: rgba(59, 125, 255, 0.28);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --shadow-accent: 0 6px 20px -6px rgba(31, 91, 224, 0.45);
+  --lh-tight: 1.12;
+  --lh-snug: 1.35;
+  --max-width: 1200px;
+}
+.admin-login-page,
+.crm-modal-backdrop {
+  font-family: var(--font-primary);
 }
 
 /* ===== SKIP NAVIGATION ===== */
@@ -149,7 +178,11 @@ ul, ol {
 #main-content {
   width: 100%;
   min-width: 0;
+  /* clip, not hidden: `hidden` turns this into a scroll container, which
+     silently disables every position:sticky inside the page. Browsers
+     without `clip` keep the `hidden` fallback. */
   overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   z-index: var(--z-base);
   /* Scroll anchoring keeps an on-screen element pinned when content above it
@@ -163,7 +196,6 @@ ul, ol {
   position: relative;
 }
 
-/* A hairline between sections reads as structure rather than decoration. */
 .section--divided {
   border-top: 1px solid var(--border-soft);
 }
@@ -182,8 +214,8 @@ ul, ol {
 }
 
 /* ===== EYEBROW / SECTION LABEL =====
-   Monospace, letter-spaced, with a leading rule. No pill, no pulse —
-   the register is a spec sheet, not a badge. */
+   Space Mono, letter-spaced, with a leading rule. The register is a spec
+   sheet, not a badge. */
 .section-label,
 .eyebrow {
   display: inline-flex;
@@ -191,7 +223,7 @@ ul, ol {
   gap: 10px;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--secondary);
@@ -207,7 +239,7 @@ ul, ol {
   content: '';
   width: 18px;
   height: 1px;
-  background: var(--secondary);
+  background: currentColor;
   opacity: 0.85;
   animation: none;
   border-radius: 0;
@@ -249,7 +281,8 @@ ul, ol {
 }
 
 /* ===== BUTTONS =====
-   Three weights only. 6px radius, no pills, no glow halos. */
+   Shared with the admin CRM — keep these base rules as they are.
+   Public refinements are scoped under `.site` further down. */
 
 .btn {
   display: inline-flex;
@@ -319,10 +352,7 @@ ul, ol {
   border-color: var(--border-strong);
 }
 
-/* ===== SURFACES =====
-   .glass-card is kept as the shared surface class (referenced across
-   many stylesheets); the treatment is now a flat panel with a hairline
-   border and a top highlight, not a blurred glass slab. */
+/* ===== SURFACES ===== */
 
 .glass-card,
 .surface {
@@ -414,9 +444,9 @@ ul, ol {
 }
 
 /* ===== TECHNICAL BACKGROUND SYSTEM =====
-   A single fixed layer behind everything: a precise engineering grid,
-   two low-opacity ambient washes, and a vignette. CSS-only — no canvas,
-   no per-frame work, no scroll listeners. */
+   A single fixed layer behind the dark sections: a precise engineering grid,
+   two low-opacity ambient washes and a vignette. CSS-only — no canvas, no
+   per-frame work, no scroll listeners. */
 
 .tech-bg {
   position: fixed;
@@ -433,7 +463,6 @@ ul, ol {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
-  /* Fades the grid out toward the edges so it never reads as wallpaper */
   -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 32%, #000 25%, transparent 78%);
   mask-image: radial-gradient(ellipse 85% 65% at 50% 32%, #000 25%, transparent 78%);
 }
@@ -450,7 +479,6 @@ ul, ol {
   background: radial-gradient(ellipse 100% 80% at 50% 0%, transparent 40%, rgba(2, 5, 12, 0.75) 100%);
 }
 
-/* Noise kept, but lower and cheaper */
 .noise-overlay {
   position: fixed;
   inset: 0;
@@ -459,6 +487,35 @@ ul, ol {
   opacity: 0.02;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-size: 200px;
+}
+
+.tech-bg__nodes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 55% 30%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 60% at 55% 30%, #000 10%, transparent 72%);
+}
+
+.tech-bg__net path {
+  fill: none;
+  stroke: var(--grid-line-strong);
+  stroke-width: 1;
+}
+
+.tech-bg__dots circle {
+  fill: var(--accent);
+  opacity: 0.35;
+}
+
+.tech-bg__dots circle:nth-child(3) {
+  fill: var(--secondary);
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .tech-bg__nodes { display: none; }
 }
 
 /* ===== ANIMATIONS ===== */
@@ -476,11 +533,6 @@ ul, ol {
 @keyframes floatX {
   0%, 100% { transform: translateX(0px); }
   50% { transform: translateX(8px); }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 @keyframes glow {
@@ -513,18 +565,6 @@ ul, ol {
   to { transform: scale(1); opacity: 1; }
 }
 
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-@keyframes orbitRotate {
-  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
-}
-
-/* Data pulse travelling along a connector line — used by the hero
-   and tech-stack diagrams. */
 @keyframes dataFlow {
   0% { transform: translateX(-100%); opacity: 0; }
   15% { opacity: 1; }
@@ -532,8 +572,7 @@ ul, ol {
   100% { transform: translateX(100%); opacity: 0; }
 }
 
-/* ===== SCROLL ANIMATION UTILITY CLASSES ===== */
-/* Used with useScrollAnimation hook */
+/* ===== SCROLL ANIMATION UTILITY CLASSES (useScrollAnimation) ===== */
 
 .sa-hidden {
   opacity: 0;
@@ -549,12 +588,6 @@ ul, ol {
   opacity: 1;
   transform: none;
 }
-
-.sa-delay-1 { transition-delay: 0.06s; }
-.sa-delay-2 { transition-delay: 0.12s; }
-.sa-delay-3 { transition-delay: 0.18s; }
-.sa-delay-4 { transition-delay: 0.24s; }
-.sa-delay-5 { transition-delay: 0.3s; }
 
 /* ===== MOBILE TOUCH FEEDBACK ===== */
 
@@ -585,23 +618,12 @@ ul, ol {
     transition: transform 0.1s ease !important;
   }
 
-  .filter-btn:active {
-    transform: scale(0.97) !important;
-    transition: transform 0.1s ease !important;
-  }
-
-  .social-link:active {
-    transform: scale(0.94) !important;
-    transition: transform 0.1s ease !important;
-  }
-
-  /* Hover-only affordances must not stick after a tap */
   .glass-card:hover {
     transform: none;
   }
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE (shared) ===== */
 
 @media (max-width: 1024px) {
   .container {
@@ -653,8 +675,275 @@ ul, ol {
   }
 }
 
+
+/* ==================================================================
+   PUBLIC SITE LAYER
+   ------------------------------------------------------------------
+   Everything below is scoped to `.site` (the public wrapper in App.jsx),
+   so none of it can reach the admin CRM.
+   ================================================================== */
+
+/* ---- Type system ---- */
+.site h1,
+.site h2,
+.site h3,
+.site h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* The technical register. Space Mono everywhere it appears, enforced. */
+.site :is(.section-label, .eyebrow, .mono, .badge, .kicker, .meta-mono, .form-label) {
+  font-family: Space Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               Liberation Mono, Courier New, monospace !important;
+}
+
+.site .section {
+  padding: var(--section-pad) 0;
+}
+
+.site .section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.site .section-title {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.08;
+}
+
+.site .section-subtitle {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.site .section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+/* Split header: title left, supporting copy + action right. */
+.section-head-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-head-split .section-title { margin-bottom: 0; }
+.section-head-split .section-subtitle { margin: 0; max-width: 520px; }
+.section-head-split__aside { display: flex; flex-direction: column; gap: var(--space-lg); align-items: flex-start; }
+
+@media (max-width: 860px) {
+  .section-head-split { grid-template-columns: 1fr; align-items: start; }
+}
+
+/* ---- Buttons (public refinements) ---- */
+.site .btn {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  gap: 0.55rem;
+}
+
+.site .btn svg {
+  transition: transform var(--transition-base);
+}
+
+.site .btn:hover svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+
+.site .btn-primary {
+  background: linear-gradient(180deg, #2C68EE 0%, var(--accent-deep) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, var(--shadow-accent);
+}
+
+.site .btn-primary:hover {
+  background: linear-gradient(180deg, #3A74F5 0%, #2563EB 100%);
+  transform: translateY(-1px);
+}
+
+.site .btn-primary:active { transform: translateY(0); }
+
+.btn-light {
+  background: #fff;
+  color: var(--ink-900);
+  border-color: #fff;
+}
+
+.btn-light:hover {
+  background: var(--paper-100);
+  border-color: var(--paper-100);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--accent-bright);
+  padding: 6px 0;
+  min-height: 44px;
+  transition: color var(--transition-base), gap var(--transition-base);
+}
+
+.btn-text:hover { color: var(--text-primary); gap: 0.65rem; }
+
+/* ---- Light sections ----
+   Re-map the semantic tokens locally. Any component placed inside reads
+   correctly on paper without its own light-mode rules. */
+.section--light {
+  --bg-card: var(--paper);
+  --bg-card-hover: var(--paper);
+  --glass-bg: var(--paper);
+  --glass-border: var(--paper-200);
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --border: var(--paper-200);
+  --border-strong: var(--paper-300);
+  --border-soft: var(--paper-100);
+  /* Darker teal/blue so small labels clear 4.5:1 on white. */
+  --secondary: #077A60;
+  --secondary-bright: #077A60;
+  --secondary-dim: rgba(7, 122, 96, 0.08);
+  --secondary-line: rgba(7, 122, 96, 0.22);
+  --accent: #1F5BE0;
+  --accent-bright: #1A4FC4;
+  --accent-dim: rgba(31, 91, 224, 0.07);
+  --accent-line: rgba(31, 91, 224, 0.22);
+  --gradient-accent: linear-gradient(120deg, #1F5BE0 0%, #0A8C6E 100%);
+  --shadow-sm: 0 1px 2px rgba(15, 27, 49, 0.06);
+  --shadow-md: 0 12px 30px -14px rgba(15, 27, 49, 0.18), 0 2px 6px -2px rgba(15, 27, 49, 0.06);
+  --shadow-lg: 0 30px 60px -28px rgba(15, 27, 49, 0.28);
+  --grid-line: rgba(10, 22, 40, 0.045);
+
+  background: var(--paper-50);
+  color: var(--text-primary);
+  color-scheme: light;
+  isolation: isolate;
+}
+
+.section--white { background: var(--paper); }
+
+.section--light ::selection { background: rgba(31, 91, 224, 0.18); color: var(--ink-900); }
+
+.section--light .btn-outline { color: var(--ink-900); }
+.section--light .btn-outline:hover { color: var(--accent-deep); }
+
+/* Solid dark band (opaque, sits over the fixed backdrop). */
+.section--ink {
+  background: var(--navy-900);
+  isolation: isolate;
+}
+
+/* Fine engineering grid usable on any section. */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+
+/* ---- Media frames ----
+   A browser-window chrome around real screenshots. */
+.media-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: #0C1426;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.media-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, #121C30, #0E1729);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.media-frame__dots { display: inline-flex; gap: 6px; }
+.media-frame__dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.media-frame__dots i:first-child { background: #F26B5B; }
+.media-frame__dots i:nth-child(2) { background: #F5BD4F; }
+.media-frame__dots i:nth-child(3) { background: #43C46B; }
+
+.media-frame__url {
+  flex: 1;
+  max-width: 340px;
+  margin: 0 auto;
+  height: 20px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Icon tile ---- */
+.icon-tile {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+  flex-shrink: 0;
+}
+
+.icon-tile--teal {
+  color: var(--secondary);
+  background: var(--secondary-dim);
+  border-color: var(--secondary-line);
+}
+
+/* ---- Chips ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  line-height: 1.3;
+}
+
 /* ===== REDUCED MOTION =====
-   One global contract so no section has to re-state it. */
+   One global contract so no section has to re-state it. Framer Motion is
+   told the same thing via <MotionConfig reducedMotion="user"> in App.jsx. */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -673,36 +962,4 @@ ul, ol {
     transform: none;
     transition: none;
   }
-}
-
-/* ===== TECH BACKGROUND: NODE / CONNECTOR LAYER ===== */
-
-.tech-bg__nodes {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 55% 30%, #000 10%, transparent 72%);
-  mask-image: radial-gradient(ellipse 80% 60% at 55% 30%, #000 10%, transparent 72%);
-}
-
-.tech-bg__net path {
-  fill: none;
-  stroke: var(--grid-line-strong);
-  stroke-width: 1;
-}
-
-.tech-bg__dots circle {
-  fill: var(--accent);
-  opacity: 0.35;
-}
-
-.tech-bg__dots circle:nth-child(3) {
-  fill: var(--secondary);
-  opacity: 0.5;
-}
-
-@media (max-width: 768px) {
-  /* The network reads as noise at phone width — grid and wash only. */
-  .tech-bg__nodes { display: none; }
 }

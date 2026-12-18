@@ -62,6 +62,18 @@ function VideoCard({ item, index }) {
             before the src is attached, and on hosts that answer a missing file
             with the SPA's index.html instead of a 404. */}
         <div className="mindset-poster__plate" aria-hidden="true">
+          {item.poster && (
+            <img
+              className="mindset-poster__img"
+              src={item.poster}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="960"
+              height="540"
+              onError={e => { e.currentTarget.style.display = 'none'; }}
+            />
+          )}
           <span className="mindset-poster__index">{String(index + 1).padStart(2, '0')}</span>
         </div>
 
@@ -100,24 +112,31 @@ function VideoCard({ item, index }) {
 
 export default function Mindset() {
   return (
-    <section className="section mindset-section" id="mindset" aria-labelledby="mindset-heading">
+    <section className="section section--ink mindset-section" id="mindset" aria-labelledby="mindset-heading">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="section-label">The mindset</span>
-          <h2 id="mindset-heading" className="section-title">
-            Great software starts with <span>people who keep building</span>
-          </h2>
-          <p className="section-subtitle">
+        <div className="section-head-split">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="section-label">The mindset</span>
+            <h2 id="mindset-heading" className="section-title">
+              Great software starts with <span>people who keep building</span>
+            </h2>
+          </motion.div>
+          <motion.p
+            className="section-subtitle"
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
             Writing code is the easy part. What carries a project is curiosity, persistence,
             and caring whether the thing actually works for the person using it.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         <div className="mindset-grid">
           {MOTIVATION_VIDEOS.map((item, i) => (

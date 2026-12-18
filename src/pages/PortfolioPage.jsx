@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Portfolio from '../sections/Portfolio';
-import Contact from '../sections/Contact';
 import { FiArrowRight } from 'react-icons/fi';
-import '../styles/pages.css';
+import Portfolio from '../sections/Portfolio';
+import WhyChooseUs from '../sections/WhyChooseUs';
+import Contact from '../sections/Contact';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
 import { buildBreadcrumbs } from '../utils/seo';
 
@@ -14,11 +16,7 @@ const PAGE_SCHEMA = buildBreadcrumbs([
 
 export default function PortfolioPage() {
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
       <SEO
         title="Our Projects &amp; Case Studies"
         description="View our showcase of custom websites, mobile apps, management systems, and digital solutions built for clients across Tanzania and East Africa. Real projects, real impact."
@@ -26,33 +24,22 @@ export default function PortfolioPage() {
         schema={PAGE_SCHEMA}
       />
 
-      <div className="page-hero">
-        <div className="page-hero-bg" />
-        <div className="container">
-          <motion.div
-            className="page-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">Our Work</span>
-            <h1 className="page-hero-title">
-              Projects We're <span className="gradient-text">Proud Of</span>
-            </h1>
-            <p className="page-hero-subtitle">
-              A showcase of the systems, websites, and digital solutions we've built for clients across Tanzania and beyond.
-            </p>
-            <div className="page-hero-actions">
-              <Link to="/contact" className="btn btn-primary">
-                Start Your Project <FiArrowRight size={16} />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <PageHero
+        crumb="Portfolio"
+        eyebrow="Our work"
+        title={<>Projects we're <span className="gradient-text">proud of</span></>}
+        subtitle="The systems, websites and digital solutions we have built for organisations across Tanzania — the problem each one solved, and what it changed."
+        actions={(
+          <Link to="/contact" className="btn btn-primary btn-lg">
+            Start Your Project <FiArrowRight size={18} />
+          </Link>
+        )}
+      />
 
       <Portfolio />
+      <WhyChooseUs />
+      <CtaBand title="Want a system like these for your organisation?" />
       <Contact />
-    </motion.main>
+    </motion.div>
   );
 }

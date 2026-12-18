@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Phone, Mail } from 'lucide-react';
+import { FiArrowRight, FiPhone, FiMail, FiMessageCircle } from 'react-icons/fi';
+import COMPANY from '../config/company';
 import '../styles/sidebar.css';
 
 /* Same routes and labels as the desktop navbar — this is the same navigation,
@@ -161,7 +162,7 @@ export default function Sidebar({ open, onClose }) {
                         aria-current={isActive ? 'page' : undefined}
                       >
                         <span className="mnav-link__label">{label}</span>
-                        <ArrowRight className="mnav-link__chevron" size={14} aria-hidden="true" />
+                        <FiArrowRight className="mnav-link__chevron" size={14} aria-hidden="true" />
                       </Link>
                     </li>
                   );
@@ -171,17 +172,26 @@ export default function Sidebar({ open, onClose }) {
 
             <div className="mnav-foot">
               <Link to="/contact" className="btn btn-primary mnav-cta" onClick={onClose}>
-                Start a project <ArrowRight size={15} />
+                Start a Project <FiArrowRight size={15} />
               </Link>
 
               <div className="mnav-contact">
-                <a href="tel:+255674022265" className="mnav-contact__row">
-                  <Phone size={13} aria-hidden="true" />
-                  <span>+255 674 022 265</span>
+                <a
+                  href={COMPANY.social.whatsapp}
+                  className="mnav-contact__row"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FiMessageCircle size={13} aria-hidden="true" />
+                  <span>WhatsApp us</span>
                 </a>
-                <a href="mailto:info@clixworks.co.tz" className="mnav-contact__row">
-                  <Mail size={13} aria-hidden="true" />
-                  <span>info@clixworks.co.tz</span>
+                <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} className="mnav-contact__row">
+                  <FiPhone size={13} aria-hidden="true" />
+                  <span>{COMPANY.phone}</span>
+                </a>
+                <a href={`mailto:${COMPANY.email}`} className="mnav-contact__row">
+                  <FiMail size={13} aria-hidden="true" />
+                  <span>{COMPANY.email}</span>
                 </a>
               </div>
             </div>

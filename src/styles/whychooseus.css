@@ -1,125 +1,133 @@
 /* =============================================================
-   WHY CLIX — commitments band + reasons grid.
+   WHY CLIX — founder portrait + reasons (light section)
    ============================================================= */
 
-.why-section {
-  position: relative;
+.why-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
-/* ---- Commitments band ---- */
+/* ---- Founder ---- */
+.why-founder {
+  position: sticky;
+  top: calc(var(--navbar-height) + 28px);
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--ink-900);
+  box-shadow: var(--shadow-lg);
+}
+
+.why-founder .team-photo {
+  aspect-ratio: 4 / 4.4;
+  border-radius: 0;
+}
+
+.why-founder .team-photo__img { object-position: 50% 20%; }
+
+.why-founder__caption {
+  padding: 22px 22px 24px;
+  background: var(--ink-900);
+  color: #EEF2F8;
+}
+
+.why-founder__quote {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #C5D0E0;
+  margin-bottom: 16px;
+}
+
+.why-founder__name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.why-founder__role {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3FE0B9;
+}
+
+/* ---- Main ---- */
+.why-main .section-subtitle { margin: 0 0 28px; }
 
 .why-commitments {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-bottom: var(--space-2xl);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 32px;
 }
 
 .why-commitment {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
-  min-width: 0;
-  padding: var(--space-md) var(--space-lg);
-  background: var(--bg-inset);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  text-align: center;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  border: 1px solid var(--paper-200);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-.why-commitment svg {
-  color: var(--secondary);
-  flex-shrink: 0;
-}
-
-/* ---- Reasons ---- */
+.why-commitment svg { color: var(--accent); flex-shrink: 0; }
 
 .why-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin-bottom: 24px;
 }
 
 .why-card {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--paper-200);
 }
 
-.why-icon-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--accent-dim);
-  color: var(--accent-bright);
-  margin-bottom: 4px;
-  transition: border-color var(--transition-base);
-}
-
-.why-card:hover .why-icon-wrap {
-  border-color: var(--accent-line);
-}
-
-.why-title {
-  font-size: var(--fs-lg);
+.why-card__title {
+  font-size: 1.02rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: var(--text-primary);
+  margin-bottom: 6px;
+  line-height: 1.3;
 }
 
-.why-desc {
-  font-size: var(--fs-sm);
+.why-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  line-height: 1.7;
-  flex: 1;
 }
 
 /* ---- Responsive ---- */
-
 @media (max-width: 1024px) {
-  .why-commitments {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .why-layout { grid-template-columns: 1fr; }
+
+  .why-founder {
+    position: static;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    max-width: 720px;
   }
 
-  .why-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .why-founder .team-photo { aspect-ratio: auto; height: 100%; min-height: 240px; }
+  .why-founder__caption { display: flex; flex-direction: column; justify-content: center; }
 }
 
 @media (max-width: 640px) {
-  .why-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
-}
-
-@media (max-width: 480px) {
-  .why-commitments {
-    grid-template-columns: 1fr;
-  }
-
-  .why-commitment {
-    justify-content: flex-start;
-    text-align: left;
-    padding: 12px var(--space-md);
-    font-size: 0.74rem;
-  }
-
-  .why-card {
-    padding: var(--space-md);
-  }
+  .why-founder { grid-template-columns: 1fr; }
+  .why-founder .team-photo { aspect-ratio: 4 / 3.4; min-height: 0; }
+  .why-commitments { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
 }

@@ -1,8 +1,12 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
   FiSearch, FiClipboard, FiLayout, FiCode,
-  FiCheckCircle, FiUploadCloud, FiHeadphones
+  FiCheckCircle, FiUploadCloud, FiHeadphones, FiArrowRight,
 } from 'react-icons/fi';
+import { Reveal } from '../components/Reveal';
+import { EASE } from '../utils/motion';
 import '../styles/process.css';
 
 const STEPS = [
@@ -58,57 +62,65 @@ const STEPS = [
 ];
 
 export default function Process() {
-  return (
-    <section className="section process-section" id="process">
-      <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="section-label">How we build</span>
-          <h2 className="section-title">
-            A workflow you can <span>follow week by week</span>
-          </h2>
-          <p className="section-subtitle">
-            A structured, transparent approach that ensures every project is delivered on time, on budget, and beyond expectations.
-          </p>
-        </motion.div>
+  const railRef = useRef(null);
+  /* The rail's progress line fills as the visitor reads down the stages.
+     scaleY only — composited, no layout. */
+  const { scrollYProgress } = useScroll({ target: railRef, offset: ['start 75%', 'end 60%'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
-        {/* A single rail, read top to bottom, with the deliverable of each
-            stage stated explicitly — the same shape on every screen size. */}
-        <ol className="process-rail">
-          {STEPS.map((step, i) => (
-            <motion.li
-              key={step.num}
-              className="process-stage"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.4, delay: Math.min(i, 3) * 0.05 }}
-            >
-              <div className="stage-marker" aria-hidden="true">
-                <span className="stage-marker__box">
+  return (
+    <section className="section section--ink process-section" id="process">
+      <div className="bg-grid" aria-hidden="true" />
+      <div className="container">
+        <div className="process-layout">
+          <Reveal className="process-intro">
+            <span className="section-label">How we work</span>
+            <h2 className="section-title">
+              A process you can <span>follow week by week</span>
+            </h2>
+            <p className="section-subtitle">
+              A structured, transparent approach: you know what is being built, when you will
+              see it, and what you receive at the end of every stage.
+            </p>
+            <Link to="/contact" className="btn btn-primary">
+              Book a free consultation <FiArrowRight size={16} />
+            </Link>
+          </Reveal>
+
+          <div className="process-rail" ref={railRef}>
+            <span className="process-rail__track" aria-hidden="true">
+              <motion.span className="process-rail__fill" style={{ scaleY: progress }} />
+            </span>
+          <ol className="process-list">
+            {STEPS.map(step => (
+              <motion.li
+                key={step.num}
+                className="process-stage"
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.55, ease: EASE }}
+              >
+                <span className="stage-marker" aria-hidden="true">
                   <step.icon size={17} />
                 </span>
-              </div>
 
-              <div className="stage-body">
-                <div className="stage-head">
-                  <span className="stage-num">{step.num}</span>
-                  <h3 className="stage-title">{step.title}</h3>
+                <div className="stage-body">
+                  <div className="stage-head">
+                    <span className="stage-num meta-mono">{step.num}</span>
+                    <h3 className="stage-title">{step.title}</h3>
+                  </div>
+                  <p className="stage-desc">{step.description}</p>
+                  <p className="stage-output">
+                    <span className="stage-output__key meta-mono">You receive</span>
+                    <span className="stage-output__val">{step.output}</span>
+                  </p>
                 </div>
-                <p className="stage-desc">{step.description}</p>
-                <div className="stage-output">
-                  <span className="stage-output__key">output</span>
-                  <span className="stage-output__val">{step.output}</span>
-                </div>
-              </div>
-            </motion.li>
-          ))}
-        </ol>
+              </motion.li>
+            ))}
+          </ol>
+          </div>
+        </div>
       </div>
     </section>
   );

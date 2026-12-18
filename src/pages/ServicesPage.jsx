@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { FiArrowRight, FiMessageSquare, FiCode, FiShield, FiLifeBuoy } from 'react-icons/fi';
 import Services from '../sections/Services';
+import Process from '../sections/Process';
 import Contact from '../sections/Contact';
-import { FiArrowRight } from 'react-icons/fi';
-import '../styles/pages.css';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
+import { useQuoteModal } from '../context/QuoteModalContext';
 import { buildBreadcrumbs, buildFAQ } from '../utils/seo';
 
 const BREADCRUMB_SCHEMA = buildBreadcrumbs([
@@ -41,13 +44,19 @@ const FAQ_SCHEMA = buildFAQ([
 
 const PAGE_SCHEMA = [BREADCRUMB_SCHEMA, FAQ_SCHEMA];
 
+/* Facts restated from the services content — no new claims. */
+const FACTS = [
+  { Icon: FiMessageSquare, title: 'Free consultation', text: 'Tell us how you work today; we reply within 24 hours.' },
+  { Icon: FiCode, title: 'The system is yours', text: 'Full source code handover at the end of the project.' },
+  { Icon: FiShield, title: 'Secure by default', text: 'Staff sign-in, roles and permissions, daily backups.' },
+  { Icon: FiLifeBuoy, title: 'Supported after launch', text: '24/7 emergency support and a WhatsApp line.' },
+];
+
 export default function ServicesPage() {
+  const { openModal } = useQuoteModal();
+
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
       <SEO
         title="Web, Mobile, AI &amp; Digital Services"
         description="Explore 12 professional digital services: website development, mobile apps, AI solutions, ERP systems, cybersecurity, cloud hosting, accounting software, and more — built for Tanzania."
@@ -55,33 +64,40 @@ export default function ServicesPage() {
         schema={PAGE_SCHEMA}
       />
 
-      <div className="page-hero">
-        <div className="page-hero-bg" />
-        <div className="container">
-          <motion.div
-            className="page-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">What We Offer</span>
-            <h1 className="page-hero-title">
-              Complete Digital <span className="gradient-text">Services</span>
-            </h1>
-            <p className="page-hero-subtitle">
-              From web development to AI solutions — we have the expertise to build any digital product your organization needs.
-            </p>
-            <div className="page-hero-actions">
-              <Link to="/contact" className="btn btn-primary">
-                Get a Free Quote <FiArrowRight size={16} />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <PageHero
+        crumb="Services"
+        eyebrow="What we offer"
+        title={<>Complete digital services, <span className="gradient-text">built around your business</span></>}
+        subtitle="From your first website to a complete business platform — we design, build, host and support the software your organisation runs on."
+        actions={(
+          <>
+            <Link to="/contact" className="btn btn-primary btn-lg">
+              Start a Project <FiArrowRight size={18} />
+            </Link>
+            <button type="button" className="btn btn-outline btn-lg" onClick={openModal}>
+              Get a Free Quote
+            </button>
+          </>
+        )}
+        aside={(
+          <div className="facts-panel">
+            <div className="facts-panel__head"><span>Every engagement</span><span>clix</span></div>
+            <ul className="facts-panel__list">
+              {FACTS.map(({ Icon, title, text }) => (
+                <li key={title} className="facts-panel__item">
+                  <span className="icon-tile"><Icon size={17} aria-hidden="true" /></span>
+                  <div><strong>{title}</strong><span>{text}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      />
 
       <Services />
+      <Process />
+      <CtaBand />
       <Contact />
-    </motion.main>
+    </motion.div>
   );
 }

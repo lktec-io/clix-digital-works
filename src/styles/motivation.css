@@ -1,155 +1,115 @@
 /* =============================================================
-   THE MINDSET — culture videos, playing inline.
-   Same surfaces, hairlines, radii and accents as the team section
-   directly below it: one continuous story, not a new visual world.
+   THE MINDSET — motivation videos (About page)
    ============================================================= */
+
+.mindset-section { overflow: hidden; }
 
 .mindset-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg);
+  gap: 22px;
 }
 
 .mindset-card {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  background: var(--navy-850);
   overflow: hidden;
-  transition: background var(--transition-base), border-color var(--transition-base),
-              transform var(--transition-base), box-shadow var(--transition-base);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .mindset-card:hover {
-  background: var(--bg-card-hover);
   border-color: var(--border-strong);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
-
-/* ---- Media ---- */
 
 .mindset-media {
   position: relative;
-  width: 100%;
   aspect-ratio: 16 / 9;
+  background: #070D1A;
   overflow: hidden;
-  background: var(--bg-inset);
-  border-bottom: 1px solid var(--border-soft);
+}
+
+/* Plate underneath: poster frame + index, so there is never a blank box. */
+.mindset-poster__plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(59, 125, 255, 0.2), transparent 60%),
+    linear-gradient(160deg, #101C33, #070D1A);
+}
+
+.mindset-poster__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mindset-poster__index {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .mindset-video {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
-  /* Cover crops, never distorts. The control bar the browser draws sits
-     inside the same box. */
   object-fit: cover;
   background: transparent;
 }
 
-/* The plate lives underneath the video at all times: it covers the moment
-   before the first frame decodes, and it is what remains if a file is
-   missing — never a broken media frame. */
-.mindset-poster__plate {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg-inset);
-  background-image:
-    linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.mindset-poster__index {
-  font-family: var(--font-mono);
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.08);
-}
-
-/* ---- Body ---- */
-
 .mindset-card__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: var(--space-lg);
+  padding: 20px 22px 24px;
 }
 
 .mindset-card__meta {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+  color: var(--secondary);
+  margin-bottom: 10px;
 }
 
 .mindset-card__index {
-  color: var(--secondary);
-  letter-spacing: 0.06em;
-}
-
-.mindset-card__index::after {
-  content: '';
-  display: inline-block;
-  width: 10px;
-  height: 1px;
-  margin-left: 8px;
-  vertical-align: middle;
-  background: var(--border-strong);
+  color: var(--text-muted);
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
 }
 
 .mindset-card__title {
-  font-size: var(--fs-lg);
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .mindset-card__desc {
-  font-size: var(--fs-sm);
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
-/* =============================================================
-   RESPONSIVE
-   ============================================================= */
-
 @media (max-width: 1024px) {
-  .mindset-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .mindset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mindset-card:first-child { grid-column: 1 / -1; }
 }
 
-@media (max-width: 720px) {
-  .mindset-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
-  }
-
-  .mindset-card__body {
-    padding: var(--space-md);
-  }
-}
-
-@media (max-width: 480px) {
-  .mindset-poster__index {
-    font-size: 2.2rem;
-  }
+@media (max-width: 640px) {
+  .mindset-grid { grid-template-columns: 1fr; gap: 16px; }
+  .mindset-card__body { padding: 16px 18px 20px; }
 }

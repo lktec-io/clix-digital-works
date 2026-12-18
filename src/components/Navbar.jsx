@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { FiArrowRight } from 'react-icons/fi';
 import Logo from './Logo';
 import Sidebar from './Sidebar';
 import '../styles/navbar.css';
@@ -79,7 +79,7 @@ export default function Navbar() {
               Get a quote
             </Link>
             <Link to="/contact" className="btn btn-primary btn-sm">
-              Start a project <ArrowRight size={16} />
+              Start a project <FiArrowRight size={16} />
             </Link>
           </div>
 

@@ -1,0 +1,83 @@
+/* =============================================================
+   CTA BAND — closing call to action before the contact section
+   ============================================================= */
+
+.cta-band {
+  position: relative;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.cta-band__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2rem, 5vw, 3.75rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(47, 211, 172, 0.22), transparent 60%),
+    linear-gradient(120deg, #133A9E 0%, #1F5BE0 55%, #2C6BEA 100%);
+  box-shadow: 0 40px 90px -40px rgba(31, 91, 224, 0.7);
+}
+
+.cta-band__lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 100%);
+}
+
+.site .cta-band .section-label { color: #BFF5E6; }
+
+.cta-band__title {
+  font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
+.cta-band__text {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 600px;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cta-band .btn-light { color: #133A9E; }
+
+.cta-band__wa {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.site .cta-band__wa:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 860px) {
+  .cta-band__panel { grid-template-columns: 1fr; }
+  .cta-band__actions { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .cta-band__actions .btn { width: 100%; }
+}

@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
-import { FiTwitter, FiLinkedin, FiFacebook, FiInstagram, FiYoutube, FiMapPin, FiPhone, FiMail, FiArrowRight, FiHeart } from 'react-icons/fi';
+import {
+  FiTwitter, FiLinkedin, FiFacebook, FiInstagram, FiYoutube,
+  FiMapPin, FiPhone, FiMail, FiArrowRight, FiHeart, FiMessageCircle, FiClock,
+} from 'react-icons/fi';
 import COMPANY from '../config/company';
 import Logo from './Logo';
 import '../styles/footer.css';
@@ -39,25 +42,27 @@ const SOCIAL_ITEMS = [
 export default function Footer() {
   return (
     <footer className="footer" role="contentinfo">
-      {/* Newsletter strip */}
-      <div className="footer-newsletter">
-        <div className="container">
-          <div className="newsletter-inner">
-            <div className="newsletter-text">
-              <h3>Stay Ahead with Digital Insights</h3>
-              <p>Get the latest tips, guides, and updates from {COMPANY.shortName} Digital Works.</p>
-            </div>
-            <form className="newsletter-form" onSubmit={e => e.preventDefault()}>
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="newsletter-input"
-                aria-label="Email for newsletter"
-              />
-              <button type="submit" className="btn btn-primary btn-sm">
-                Subscribe <FiArrowRight size={16} />
-              </button>
-            </form>
+      <div className="footer-grid-bg" aria-hidden="true" />
+
+      {/* Lead-in */}
+      <div className="container">
+        <div className="footer-lead">
+          <div>
+            <span className="section-label">Let's talk</span>
+            <p className="footer-lead__title">Have a project in mind? Let's build it properly.</p>
+          </div>
+          <div className="footer-lead__actions">
+            <Link to="/contact" className="btn btn-primary btn-lg">
+              Start a Project <FiArrowRight size={18} />
+            </Link>
+            <a
+              href={COMPANY.social.whatsapp}
+              className="btn btn-outline btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FiMessageCircle size={18} /> WhatsApp
+            </a>
           </div>
         </div>
       </div>
@@ -66,8 +71,6 @@ export default function Footer() {
       <div className="footer-main">
         <div className="container">
           <div className="footer-grid">
-
-            {/* Brand */}
             <div className="footer-brand">
               <Link to="/" className="footer-logo" aria-label={`${COMPANY.name} — Home`}>
                 <Logo variant="footer" />
@@ -80,12 +83,7 @@ export default function Footer() {
               <p className="footer-desc">{COMPANY.description}</p>
 
               <div className="footer-contact-list">
-                <a
-                  href={COMPANY.address.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-contact-item"
-                >
+                <a href={COMPANY.address.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="footer-contact-item">
                   <FiMapPin size={14} aria-hidden="true" />
                   <span>{COMPANY.address.full}</span>
                 </a>
@@ -99,78 +97,69 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div className="footer-social" role="list" aria-label="Social media links">
+              <ul className="footer-social" aria-label="Social media links">
                 {SOCIAL_ITEMS.map(({ Icon, label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    className="social-link"
-                    aria-label={label}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    role="listitem"
-                  >
-                    <Icon size={18} aria-hidden="true" />
-                  </a>
+                  <li key={label}>
+                    <a href={href} className="social-link" aria-label={label} target="_blank" rel="noopener noreferrer">
+                      <Icon size={17} aria-hidden="true" />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Quick Links */}
-            <div className="footer-col">
-              <h4 className="footer-col-title">Quick Links</h4>
+            <nav className="footer-col" aria-label="Quick links">
+              <h2 className="footer-col-title">Company</h2>
               <ul className="footer-links-list">
                 {QUICK_LINKS.map(link => (
                   <li key={link.path}>
-                    <Link to={link.path} className="footer-link">
-                      <span aria-hidden="true">›</span> {link.label}
-                    </Link>
+                    <Link to={link.path} className="footer-link">{link.label}</Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* Services */}
-            <div className="footer-col">
-              <h4 className="footer-col-title">Our Services</h4>
+            <nav className="footer-col" aria-label="Services">
+              <h2 className="footer-col-title">Services</h2>
               <ul className="footer-links-list">
                 {SERVICE_LINKS.map(service => (
                   <li key={service}>
-                    <Link to="/services" className="footer-link">
-                      <span aria-hidden="true">›</span> {service}
-                    </Link>
+                    <Link to="/services" className="footer-link">{service}</Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* Solutions */}
             <div className="footer-col">
-              <h4 className="footer-col-title">Industry Solutions</h4>
-              <ul className="footer-links-list">
+              <h2 className="footer-col-title">Industries</h2>
+              <ul className="footer-links-list footer-links-list--two">
                 {SOLUTION_LINKS.map(sol => (
                   <li key={sol}>
-                    <Link to="/solutions" className="footer-link">
-                      <span aria-hidden="true">›</span> {sol}
-                    </Link>
+                    <Link to="/solutions" className="footer-link">{sol}</Link>
                   </li>
                 ))}
               </ul>
-              <div style={{ marginTop: 'var(--space-lg)' }}>
-                <h4 className="footer-col-title">Business Hours</h4>
-                <p style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-muted)', lineHeight: 1.7 }}>
+
+              <h2 className="footer-col-title footer-col-title--spaced">Business hours</h2>
+              <p className="footer-hours">
+                <FiClock size={13} aria-hidden="true" />
+                <span>
                   {COMPANY.hours.weekdays}<br />
                   {COMPANY.hours.saturday}<br />
                   {COMPANY.hours.sunday}<br />
-                  <span style={{ color: 'var(--secondary)' }}>Support: {COMPANY.hours.support}</span>
-                </p>
-              </div>
+                  <span className="footer-hours__support">Support: {COMPANY.hours.support}</span>
+                </span>
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Footer Bottom */}
+      {/* Oversized wordmark — decorative */}
+      <div className="footer-wordmark" aria-hidden="true">
+        <div className="container"><span>Clix Digital Works</span></div>
+      </div>
+
       <div className="footer-bottom">
         <div className="container">
           <div className="footer-bottom-inner">
@@ -180,7 +169,9 @@ export default function Footer() {
               <Link to="/terms" className="footer-bottom-link">Terms of Service</Link>
               <Link to="/sitemap" className="footer-bottom-link">Sitemap</Link>
             </div>
-            <p className="footer-made">Made with <FiHeart size={13} aria-label="love" style={{ color: '#ff4d6d', verticalAlign: 'middle', display: 'inline' }} /> in {COMPANY.address.city}, Tanzania</p>
+            <p className="footer-made">
+              Made with <FiHeart size={13} aria-label="love" className="footer-made__heart" /> in {COMPANY.address.city}, Tanzania
+            </p>
           </div>
         </div>
       </div>

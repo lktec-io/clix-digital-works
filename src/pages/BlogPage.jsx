@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import BlogPreview from '../sections/BlogPreview';
 import Contact from '../sections/Contact';
-import '../styles/pages.css';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
 import { buildBreadcrumbs } from '../utils/seo';
 
@@ -60,11 +61,7 @@ const PAGE_SCHEMA = [
 
 export default function BlogPage() {
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
       <SEO
         title="Tech Insights &amp; Digital Guides"
         description="Expert articles on technology, software development, cybersecurity, AI, and digital transformation for businesses and organizations across Tanzania. Stay ahead with Clix Digital Works."
@@ -72,28 +69,16 @@ export default function BlogPage() {
         schema={PAGE_SCHEMA}
       />
 
-      <div className="page-hero">
-        <div className="page-hero-bg" />
-        <div className="container">
-          <motion.div
-            className="page-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">Knowledge Hub</span>
-            <h1 className="page-hero-title">
-              Insights &amp; <span className="gradient-text">Digital Guides</span>
-            </h1>
-            <p className="page-hero-subtitle">
-              Expert articles on technology, software, cybersecurity, and digital transformation for modern organizations.
-            </p>
-          </motion.div>
-        </div>
-      </div>
+      <PageHero
+        crumb="Blog"
+        eyebrow="Knowledge hub"
+        title={<>Insights &amp; <span className="gradient-text">digital guides</span></>}
+        subtitle="Practical articles on technology, software, cybersecurity and digital transformation — written for the people who run organisations."
+      />
 
-      <BlogPreview />
+      <BlogPreview showHeader={false} />
+      <CtaBand />
       <Contact />
-    </motion.main>
+    </motion.div>
   );
 }

@@ -8,13 +8,16 @@
     <!-- ── Favicons ──────────────────────────────────────────────────────────── -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="theme-color" content="#050816" />
-    <meta name="msapplication-TileColor" content="#050816" />
+    <meta name="theme-color" content="#050912" />
+    <meta name="msapplication-TileColor" content="#050912" />
 
-    <!-- ── Google Fonts — preload before CSS parses (CWV improvement) ────────── -->
+    <!-- ── Google Fonts — one stylesheet request, display=swap ───────────────────
+         Plus Jakarta Sans  headings      Inter  body / UI      Space Mono  labels
+         Nunito is listed for the admin CRM only: font files are fetched lazily,
+         per glyph actually rendered, so public pages never download it. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" fetchpriority="high" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" fetchpriority="high" />
     <!-- ── Primary Meta ───────────────────────────────────────────────────────── -->
     <!-- Title target: 50-60 chars. React SEO component overrides per page. -->
     <title> Clix Digital Works | Software &amp; App Development, Tanzania</title>
@@ -178,8 +181,8 @@
           Clix Digital Works requires JavaScript to run. Please enable JavaScript in your browser settings and reload the page.
         </p>
         <p style="margin-top:1rem">
-          <a href="https://clixworks.co.tz" style="color:#39FF14">clixworks.co.tz</a> &middot;
-          <a href="mailto:info@clixworks.co.tz" style="color:#39FF14">info@clixworks.co.tz</a>
+          <a href="https://clixworks.co.tz" style="color:#1F5BE0">clixworks.co.tz</a> &middot;
+          <a href="mailto:info@clixworks.co.tz" style="color:#1F5BE0">info@clixworks.co.tz</a>
         </p>
       </div>
     </noscript>

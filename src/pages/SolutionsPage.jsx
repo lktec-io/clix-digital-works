@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { FiArrowRight, FiBook, FiUsers, FiActivity, FiCreditCard, FiBriefcase, FiGlobe, FiFlag, FiTruck } from 'react-icons/fi';
 import Solutions from '../sections/Solutions';
+import TechStack from '../sections/TechStack';
 import Contact from '../sections/Contact';
-import { FiArrowRight } from 'react-icons/fi';
-import '../styles/pages.css';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
 import { buildBreadcrumbs, buildFAQ } from '../utils/seo';
 
@@ -37,13 +39,20 @@ const FAQ_SCHEMA = buildFAQ([
 
 const PAGE_SCHEMA = [BREADCRUMB_SCHEMA, FAQ_SCHEMA];
 
+const SECTORS = [
+  { Icon: FiBook, label: 'Schools & universities' },
+  { Icon: FiUsers, label: 'Churches' },
+  { Icon: FiActivity, label: 'Hospitals & clinics' },
+  { Icon: FiCreditCard, label: 'SACCOs & MFIs' },
+  { Icon: FiBriefcase, label: 'Businesses' },
+  { Icon: FiGlobe, label: 'NGOs' },
+  { Icon: FiFlag, label: 'Government' },
+  { Icon: FiTruck, label: 'Logistics' },
+];
+
 export default function SolutionsPage() {
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
       <SEO
         title="Industry Software Solutions for Tanzania"
         description="Custom software solutions for schools, hospitals, churches, SACCOs, NGOs, government institutions, logistics companies, and businesses across Tanzania. Built to solve real sector challenges."
@@ -51,33 +60,32 @@ export default function SolutionsPage() {
         schema={PAGE_SCHEMA}
       />
 
-      <div className="page-hero">
-        <div className="page-hero-bg" />
-        <div className="container">
-          <motion.div
-            className="page-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="section-label">Industry Solutions</span>
-            <h1 className="page-hero-title">
-              Solutions Built for <span className="gradient-text">Your Sector</span>
-            </h1>
-            <p className="page-hero-subtitle">
-              We understand that every industry has unique challenges. Our solutions are tailored to the specific needs of your organization.
-            </p>
-            <div className="page-hero-actions">
-              <Link to="/contact" className="btn btn-primary">
-                Find Your Solution <FiArrowRight size={16} />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <PageHero
+        crumb="Solutions"
+        eyebrow="Industry solutions"
+        title={<>Solutions built for <span className="gradient-text">your sector</span></>}
+        subtitle="Every industry has its own records, rules and customers. We start from the challenges you already face and build the system that removes them."
+        actions={(
+          <Link to="/contact" className="btn btn-primary btn-lg">
+            Find Your Solution <FiArrowRight size={18} />
+          </Link>
+        )}
+        aside={(
+          <div className="facts-panel">
+            <div className="facts-panel__head"><span>Sectors we build for</span><span>08</span></div>
+            <ul className="sector-grid">
+              {SECTORS.map(({ Icon, label }) => (
+                <li key={label}><span className="icon-tile"><Icon size={16} aria-hidden="true" /></span>{label}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      />
 
       <Solutions />
+      <TechStack />
+      <CtaBand />
       <Contact />
-    </motion.main>
+    </motion.div>
   );
 }

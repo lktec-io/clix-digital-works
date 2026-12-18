@@ -1,12 +1,17 @@
 import { useEffect, useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiFileText, FiLayers, FiSmartphone, FiCpu, FiDatabase, FiGlobe, FiServer } from 'react-icons/fi';
+import {
+  FiArrowRight, FiShield, FiSmartphone, FiCloud, FiCheck,
+  FiBook, FiUsers, FiActivity, FiCreditCard, FiBriefcase, FiGlobe, FiFlag, FiTruck,
+} from 'react-icons/fi';
 import { useCounter } from '../hooks/useCounter';
 import { useQuoteModal } from '../context/QuoteModalContext';
+import { SPOTLIGHT } from '../data/projects';
+import { EASE } from '../utils/motion';
 import '../styles/hero.css';
 
-const TYPING_WORDS = ['web platforms', 'mobile apps', 'AI systems', 'ERP solutions', 'business software'];
+const TYPING_WORDS = ['business software', 'web platforms', 'mobile apps', 'accounting systems', 'smart automation'];
 
 /**
  * The capability ticker. Deliberately kept OUT of the <h1>: the headline is
@@ -28,19 +33,15 @@ function TypingEffect() {
       } else {
         timeoutRef.current = setTimeout(() => setDeleting(true), 2000);
       }
+    } else if (displayed.length > 0) {
+      timeoutRef.current = setTimeout(() => {
+        setDisplayed(displayed.slice(0, -1));
+      }, 35);
     } else {
-      if (displayed.length > 0) {
-        timeoutRef.current = setTimeout(() => {
-          setDisplayed(displayed.slice(0, -1));
-        }, 35);
-      } else {
-        // Scheduled rather than set synchronously: the pause between words is
-        // part of the rhythm, and it keeps the effect free of cascading renders.
-        timeoutRef.current = setTimeout(() => {
-          setDeleting(false);
-          setWordIndex(i => (i + 1) % TYPING_WORDS.length);
-        }, 320);
-      }
+      timeoutRef.current = setTimeout(() => {
+        setDeleting(false);
+        setWordIndex(i => (i + 1) % TYPING_WORDS.length);
+      }, 320);
     }
     return () => clearTimeout(timeoutRef.current);
   }, [displayed, deleting, wordIndex]);
@@ -73,179 +74,198 @@ function StatItem({ value, suffix, label, inView }) {
   );
 }
 
-/* The architecture panel: the shape of a system we actually ship —
-   the people using it, controlled access, the daily work, the records. No
-   invented numbers. */
-const STACK_LAYERS = [
-  {
-    tier: 'Your team & customers',
-    nodes: [
-      { label: 'Computer', Icon: FiGlobe },
-      { label: 'Phone', Icon: FiSmartphone },
-    ],
-  },
-  {
-    tier: 'Secure access',
-    nodes: [
-      { label: 'Sign-in · roles · permissions', Icon: FiServer, wide: true },
-    ],
-  },
-  {
-    tier: 'Daily operations',
-    nodes: [
-      { label: 'Sales & customers', Icon: FiLayers },
-      { label: 'Automation', Icon: FiCpu },
-    ],
-  },
-  {
-    tier: 'Business records',
-    nodes: [
-      { label: 'Stored safely · backed up daily', Icon: FiDatabase, wide: true },
-    ],
-  },
+/* Sectors served — the same list as the Solutions section. */
+const SECTORS = [
+  { label: 'Schools', Icon: FiBook },
+  { label: 'Churches', Icon: FiUsers },
+  { label: 'Hospitals & clinics', Icon: FiActivity },
+  { label: 'SACCOs', Icon: FiCreditCard },
+  { label: 'Businesses', Icon: FiBriefcase },
+  { label: 'NGOs', Icon: FiGlobe },
+  { label: 'Government', Icon: FiFlag },
+  { label: 'Logistics', Icon: FiTruck },
 ];
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+const rise = {
+  hidden: { opacity: 0, y: 22 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+};
 
 export default function Hero() {
   const { openModal } = useQuoteModal();
+  const reduce = useReducedMotion();
   const [statsInView, setStatsInView] = useState(false);
   const statsRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     const el = statsRef.current;
-    if (!el) return;
+    if (!el) return undefined;
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsInView(true); }, { threshold: 0.3 });
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
+  /* Subtle depth on scroll: the screenshot drifts slower than the floating
+     cards. Transform-only, so it never triggers layout. Off for reduced
+     motion; on phones the stage is static (see hero.css). */
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -50]);
+  const cardsY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -110]);
+
   return (
-    <section className="hero" aria-label="Hero">
-      <div className="hero-ambient" aria-hidden="true">
-        <div className="hero-glow hero-glow-1" />
-        <div className="hero-glow hero-glow-2" />
+    <section className="hero" aria-labelledby="hero-title" ref={sectionRef}>
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-bg__grid" />
+        <div className="hero-bg__glow hero-bg__glow--a" />
+        <div className="hero-bg__glow hero-bg__glow--b" />
+        <div className="hero-bg__fade" />
       </div>
 
       <div className="container">
         <div className="hero-inner">
           {/* ---- Left: the proposition ---- */}
-          <div className="hero-content">
-            <motion.span
-              className="eyebrow"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              Mbeya, Tanzania · Software engineering
+          <motion.div className="hero-content" variants={stagger} initial="hidden" animate="visible">
+            <motion.span className="eyebrow hero-eyebrow" variants={rise}>
+              <span className="hero-eyebrow__dot" aria-hidden="true" />
+              Software company · Mbeya, Tanzania
             </motion.span>
 
-            <motion.h1
-              className="hero-headline"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-            >
-              We build the software<br />
-              businesses <span className="gradient-text">actually run on</span>.
+            <motion.h1 id="hero-title" className="hero-headline" variants={rise}>
+              We build the software businesses <span className="gradient-text">actually run on.</span>
             </motion.h1>
 
-            <motion.p
-              className="hero-subheadline"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-            >
-              Websites, mobile apps, AI systems, business software, cybersecurity and
-              intelligent automation — designed, engineered and maintained end to end.
+            <motion.p className="hero-subheadline" variants={rise}>
+              Custom business systems, websites and mobile apps — designed around how your
+              organisation already works, built to last, and supported long after launch.
             </motion.p>
 
-            <motion.div
-              className="hero-ticker"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-            >
+            <motion.div className="hero-ticker" variants={rise}>
               <span className="hero-ticker__key">building</span>
-              <span className="hero-ticker__sep">›</span>
+              <span className="hero-ticker__sep" aria-hidden="true">›</span>
               <TypingEffect />
             </motion.div>
 
-            <motion.div
-              className="hero-actions"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
+            <motion.div className="hero-actions" variants={rise}>
               <Link to="/contact" className="btn btn-primary btn-lg">
-                Start a project <FiArrowRight size={18} />
+                Start a Project <FiArrowRight size={18} />
               </Link>
-              <button className="btn btn-outline btn-lg" onClick={openModal}>
-                <FiFileText size={16} /> Get a free quote
-              </button>
+              <Link to="/portfolio" className="btn btn-outline btn-lg">
+                Explore Our Work
+              </Link>
             </motion.div>
 
-            <motion.div
-              ref={statsRef}
-              className="hero-stats"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              {STATS.map((s, i) => (
-                <StatItem key={i} {...s} inView={statsInView} />
+            <motion.button type="button" className="hero-quote" onClick={openModal} variants={rise}>
+              Prefer a written estimate? <span>Get a free quote <FiArrowRight size={14} /></span>
+            </motion.button>
+
+            <motion.div ref={statsRef} className="hero-stats" variants={rise}>
+              {STATS.map(s => (
+                <StatItem key={s.label} {...s} inView={statsInView} />
               ))}
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* ---- Right: how a Clix system is put together ---- */}
-          <motion.div
-            className="hero-visual"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            aria-hidden="true"
-          >
-            <div className="arch-panel">
-              <div className="arch-panel__bar">
-                <span className="arch-panel__dots">
-                  <i /><i /><i />
+          {/* ---- Right: a real Clix product, framed ---- */}
+          <div className="hero-stage">
+            <motion.div className="hero-shot-wrap" style={{ y: frameY }}>
+            <motion.figure
+              className="hero-shot"
+              initial={{ opacity: 0, y: 40, rotateX: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
+            >
+              <div className="media-frame hero-shot__frame">
+                <div className="media-frame__bar" aria-hidden="true">
+                  <span className="media-frame__dots"><i /><i /><i /></span>
+                  <span className="media-frame__url">lending platform · dashboard</span>
+                </div>
+                <img
+                  src={SPOTLIGHT.image}
+                  srcSet={SPOTLIGHT.imageSrcSet}
+                  sizes="(max-width: 1024px) 92vw, 640px"
+                  width={SPOTLIGHT.imageWidth}
+                  height={SPOTLIGHT.imageHeight}
+                  alt={SPOTLIGHT.imageAlt}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <span className="hero-shot__sheen" aria-hidden="true" />
+              </div>
+              <figcaption className="hero-shot__caption">
+                <span className="meta-mono">Real project</span>
+                {SPOTLIGHT.client} · lending platform
+              </figcaption>
+            </motion.figure>
+            </motion.div>
+
+            {/* Floating capability cards: features every Clix system ships
+                with — no invented figures. Decorative; the same facts are in
+                the services content. */}
+            <motion.div className="hero-floats" style={{ y: cardsY }} aria-hidden="true">
+              <motion.div
+                className="hero-float hero-float--access"
+                initial={{ opacity: 0, x: -24, y: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.85, ease: EASE }}
+              >
+                <span className="icon-tile"><FiShield size={18} /></span>
+                <span className="hero-float__text">
+                  <strong>Secure staff access</strong>
+                  <small>Roles &amp; permissions</small>
                 </span>
-                <span className="arch-panel__title">system architecture</span>
-              </div>
+              </motion.div>
 
-              <div className="arch-panel__body">
-                {STACK_LAYERS.map((layer, li) => (
-                  <div className="arch-tier" key={layer.tier}>
-                    <span className="arch-tier__label">{layer.tier}</span>
-                    <div className="arch-tier__nodes">
-                      {layer.nodes.map(({ label, Icon, wide }) => (
-                        <motion.div
-                          key={label}
-                          className={`arch-node${wide ? ' arch-node--wide' : ''}`}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.4, delay: 0.45 + li * 0.1 }}
-                        >
-                          <Icon size={14} />
-                          <span>{label}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                    {li < STACK_LAYERS.length - 1 && (
-                      <span className="arch-connector">
-                        <span className="arch-connector__pulse" style={{ animationDelay: `${li * 0.9}s` }} />
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <motion.div
+                className="hero-float hero-float--mobile"
+                initial={{ opacity: 0, x: 24, y: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.7, delay: 1.0, ease: EASE }}
+              >
+                <span className="icon-tile icon-tile--teal"><FiSmartphone size={18} /></span>
+                <span className="hero-float__text">
+                  <strong>Phone &amp; computer</strong>
+                  <small>M-Pesa ready</small>
+                </span>
+              </motion.div>
 
-              <div className="arch-panel__foot">
-                <span className="arch-chip">build</span>
-                <span className="arch-chip">test</span>
-                <span className="arch-chip">deploy</span>
-                <span className="arch-chip arch-chip--ok">maintain</span>
-              </div>
-            </div>
+              <motion.div
+                className="hero-float hero-float--status"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 1.15, ease: EASE }}
+              >
+                <span className="hero-float__live" />
+                <span className="hero-float__text">
+                  <strong>Backed up daily</strong>
+                  <small><FiCloud size={11} /> Monitored &amp; supported</small>
+                </span>
+                <FiCheck className="hero-float__check" size={16} />
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Sectors strip */}
+      <div className="hero-sectors">
+        <div className="container">
+          <motion.div
+            className="hero-sectors__inner"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.1 }}
+          >
+            <span className="hero-sectors__label meta-mono">Systems for</span>
+            <ul className="hero-sectors__list">
+              {SECTORS.map(({ label, Icon }) => (
+                <li key={label}><Icon size={14} aria-hidden="true" /> {label}</li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { TEAM_IMAGE_EXTENSIONS } from '../data/team';
+import '../styles/teamphoto.css';
 
 /**
  * TeamPhoto — a fixed-ratio portrait plate for a team card.
@@ -13,7 +14,7 @@ import { TEAM_IMAGE_EXTENSIONS } from '../data/team';
  */
 function buildCandidates(src) {
   if (!src) return [];
-  const base = src.replace(/\.(jpe?g|png)$/i, '');
+  const base = src.replace(/\.(jpe?g|png|webp)$/i, '');
   return [...new Set([src, ...TEAM_IMAGE_EXTENSIONS.map(ext => base + ext)])];
 }
 
