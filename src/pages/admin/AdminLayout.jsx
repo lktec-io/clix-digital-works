@@ -3,7 +3,7 @@ import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   FiGrid, FiMail, FiFileText, FiUsers, FiLogOut, FiExternalLink, FiMenu, FiX,
   FiUserCheck, FiBriefcase, FiCalendar, FiDollarSign, FiGift, FiList, FiHeart,
-  FiTrendingDown, FiSun, FiMoon,
+  FiTrendingDown, FiSun, FiMoon, FiPackage,
 } from 'react-icons/fi';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { useAdminTheme } from '../../hooks/useAdminTheme';
@@ -43,6 +43,12 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/payments', label: 'Payments', icon: FiDollarSign },
       { to: '/admin/expenses', label: 'Expenses', icon: FiTrendingDown },
+    ],
+  },
+  {
+    label: 'Stationery',
+    items: [
+      { to: '/admin/stationery', label: 'Stationery Assets', icon: FiPackage },
     ],
   },
   {

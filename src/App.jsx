@@ -40,6 +40,10 @@ import AdminPayments           from './pages/admin/crm/AdminPayments';
 import AdminExpenses           from './pages/admin/crm/AdminExpenses';
 import AdminCardHubEvents      from './pages/admin/crm/AdminCardHubEvents';
 import AdminCardHubEventDetail from './pages/admin/crm/AdminCardHubEventDetail';
+import AdminStationery         from './pages/admin/stationery/AdminStationery';
+import AdminStationeryAsset    from './pages/admin/stationery/AdminStationeryAsset';
+import AdminStationeryScan     from './pages/admin/stationery/AdminStationeryScan';
+import AdminStationeryLabels   from './pages/admin/stationery/AdminStationeryLabels';
 
 import { QuoteModalProvider } from './context/QuoteModalContext';
 import { AdminAuthProvider, useAdminAuth } from './context/AdminAuthContext';
@@ -58,7 +62,11 @@ function RouteAnalytics() {
 // Protect admin routes
 function AdminGuard({ children }) {
   const { isAuthenticated } = useAdminAuth();
-  return isAuthenticated ? children : <Navigate to="/admin/login" replace />;
+  const location = useLocation();
+  // Remember where the admin was going (e.g. a scanned QR label) so login can return there.
+  return isAuthenticated
+    ? children
+    : <Navigate to="/admin/login" replace state={{ from: location.pathname + location.search }} />;
 }
 
 function AppRoutes() {
@@ -88,6 +96,10 @@ function AppRoutes() {
           <Route path="/admin/cardhub/events" element={<AdminGuard><AdminCardHubEvents key="all" defaultView="all" /></AdminGuard>} />
           <Route path="/admin/cardhub/events/:id" element={<AdminGuard><AdminCardHubEventDetail /></AdminGuard>} />
           <Route path="/admin/cardhub/customers" element={<AdminGuard><AdminClients mode="cardhub" /></AdminGuard>} />
+          <Route path="/admin/stationery" element={<AdminGuard><AdminStationery /></AdminGuard>} />
+          <Route path="/admin/stationery/labels" element={<AdminGuard><AdminStationeryLabels /></AdminGuard>} />
+          <Route path="/admin/stationery/scan/:code" element={<AdminGuard><AdminStationeryScan /></AdminGuard>} />
+          <Route path="/admin/stationery/:id" element={<AdminGuard><AdminStationeryAsset /></AdminGuard>} />
         </Routes>
       ) : (
         /* `.site` scopes every public-only style refinement (global.css →

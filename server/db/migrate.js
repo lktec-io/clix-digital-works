@@ -1,5 +1,6 @@
 import pool from './connection.js';
 import { runCrmMigrations } from './migrations/crm.js';
+import { runStationeryMigrations } from './migrations/stationery.js';
 
 async function hasColumn(table, column) {
   const [rows] = await pool.execute(
@@ -97,6 +98,14 @@ export async function runMigrations() {
   // ── CRM + CardHub management (additive; runs after the tables above so a
   //    failure here can never block the existing site tables) ────────────────
   await runCrmMigrations(pool);
+
+  // ── Stationery asset inventory (new tables only; isolated so a failure here
+  //    is logged without affecting the tables above or the server start) ─────
+  try {
+    await runStationeryMigrations(pool);
+  } catch (err) {
+    console.error('[migrate] Stationery tables could not be created:', err.message);
+  }
 
   console.log('[migrate] Schema up to date.');
 }

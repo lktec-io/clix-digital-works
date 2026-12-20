@@ -1,0 +1,343 @@
+/* ─── Stationery asset inventory ──────────────────────────────────────────────
+   Extends admin.css + crm.css with their tokens and breakpoints. Every rule is
+   scoped to .stn-* classes, so nothing here can restyle another admin module
+   or the public site. The printed label (.stn-label) uses physical units
+   (mm / pt) only and fixed colours, so it prints identically in light or dark
+   admin theme.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.stn-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-weight: 700;
+  font-size: 0.86em;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.stn-code--lg { display: inline-block; font-size: var(--fs-sm); color: var(--accent); margin-bottom: 4px; }
+.stn-help { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
+
+/* ── Table ─────────────────────────────────────────────────────────────── */
+.stn-col-check { width: 40px; }
+/* crm.css gives every table's first cell min-width:180px (meant for a name);
+   here the first cell is only a checkbox. */
+.crm-table.stn-table td.stn-col-check,
+.crm-table.stn-table th.stn-col-check { min-width: 0; width: 40px; padding-right: 0; }
+.crm-table.stn-table th,
+.crm-table.stn-table td { padding-left: 12px; padding-right: 12px; }
+.stn-check { width: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: var(--secondary); vertical-align: middle; }
+.stn-table tbody tr.is-selected td { background: var(--admin-wash-2); }
+.stn-idcell { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.stn-idcell:hover .stn-code { color: var(--accent); }
+.stn-thumb {
+  width: 34px; height: 34px; flex: none;
+  border-radius: 3px;
+  border: 1px solid var(--admin-line-strong);
+  background: #fff;
+}
+.stn-namelink { color: var(--text-primary); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.stn-namelink:hover { color: var(--accent); }
+.stn-iconbtn { width: 30px; padding-left: 0; padding-right: 0; }
+.stn-table .crm-menu .crm-btn { min-height: 30px; padding: 5px 8px; }
+
+/* Optional columns step aside on narrower desktops (details stay on the asset page and in the phone cards). */
+@media (max-width: 1500px) { .stn-col-opt2 { display: none; } }
+@media (max-width: 1320px) { .stn-col-opt { display: none; } }
+
+/* Six summary cells: one row on wide screens, 3 + 3 on mid widths, 2 per row on phones. */
+.stn-metrics .crm-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1280px) { .stn-metrics .crm-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .stn-metrics .crm-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Tablet / small laptop (sidebar + content too narrow for every column): cards, two per row. */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .stn-table-wrap { display: none; }
+  .stn-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); padding: var(--space-md); }
+  .stn-cards .crm-card { margin: 0; }
+}
+
+/* Phone cards */
+.stn-card.is-selected { border-color: var(--accent); }
+.stn-card .crm-card-top { justify-content: flex-start; align-items: center; }
+.stn-card__check { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -6px 0 -6px -6px; flex: none; cursor: pointer; }
+.stn-card__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; color: inherit; text-decoration: none; }
+.stn-card__main .crm-card-title { overflow-wrap: anywhere; }
+
+/* ── Selection bar ─────────────────────────────────────────────────────── */
+.stn-selbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--space-lg);
+  background: var(--admin-raised);
+  border-bottom: 1px solid var(--admin-line-strong);
+  animation: stnSlide 0.18s ease-out;
+}
+.stn-selbar__count { font-size: var(--fs-sm); color: var(--text-secondary); margin-right: 4px; }
+.stn-selbar__print { margin-left: auto; }
+.stn-selbar__error { flex-basis: 100%; font-size: var(--fs-xs); color: var(--tone-amber); }
+
+@keyframes stnSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ── Stock-take panel ──────────────────────────────────────────────────── */
+.stn-stocktake {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.stn-stocktake__main { min-width: 0; }
+.stn-stocktake__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.stn-stocktake__head h3 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); }
+.stn-stocktake__text { margin: 10px 0 8px; font-size: var(--fs-sm); color: var(--text-secondary); }
+.stn-stocktake__text strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.stn-stocktake__actions { margin-top: 10px; }
+
+.stn-progress { height: 8px; border-radius: 2px; background: var(--admin-wash-2); overflow: hidden; margin-bottom: 8px; }
+.stn-progress span { display: block; height: 100%; background: var(--secondary); border-radius: inherit; transition: width 0.5s ease; }
+
+.stn-find {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: var(--space-lg);
+  border-left: 1px solid var(--admin-line);
+  min-width: 0;
+}
+.stn-find__label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.stn-find__row { position: relative; display: flex; gap: 6px; }
+.stn-find__row .crm-input { padding-left: 32px; min-width: 0; flex: 1 1 auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.stn-find__icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+/* ── Notices ───────────────────────────────────────────────────────────── */
+.stn-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--tone-green-border);
+  background: var(--tone-green-bg);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  animation: stnSlide 0.2s ease-out;
+}
+.stn-notice > svg { color: var(--tone-green); flex: none; }
+.stn-notice > span { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.stn-notice--scan { margin-bottom: 0; border-color: var(--tone-cyan-border); background: var(--tone-cyan-bg); }
+.stn-notice--scan > svg { color: var(--tone-cyan); }
+
+/* ── Forms ─────────────────────────────────────────────────────────────── */
+.stn-id-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  margin-bottom: var(--space-md);
+  border: 1px dashed var(--admin-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--admin-wash-1);
+}
+.stn-id-note__label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.stn-id-note__auto { font-size: var(--fs-sm); color: var(--text-primary); font-weight: 600; }
+.stn-id-note__hint { flex-basis: 100%; font-size: var(--fs-xs); color: var(--text-muted); }
+.stn-serials { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+
+.stn-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: var(--space-md); }
+.stn-choice__opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 12px 12px 38px;
+  border: 1px solid var(--admin-line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.stn-choice__opt input { position: absolute; left: 13px; top: 15px; margin: 0; accent-color: var(--secondary); }
+.stn-choice__opt.is-on { border-color: var(--tone-green-border); background: var(--tone-green-bg); }
+.stn-choice__opt.is-danger.is-on { border-color: var(--tone-red-border); background: var(--tone-red-bg); }
+.stn-choice__opt.is-danger input { accent-color: var(--tone-red); }
+.stn-choice__opt:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.stn-choice__title { font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); }
+.stn-choice__sub { font-size: var(--fs-xs); color: var(--text-muted); overflow-wrap: anywhere; }
+
+/* ── Detail page ───────────────────────────────────────────────────────── */
+.stn-detail-actions { align-self: flex-start; }
+.stn-check-note { color: var(--text-secondary); }
+.stn-label-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.stn-label-preview__frame {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--admin-wash-2);
+  max-width: 100%;
+  overflow: hidden;
+}
+.stn-label-preview__frame .stn-label { box-shadow: 0 1px 3px rgba(10, 26, 53, 0.18); }
+.stn-label-preview .stn-help { text-align: center; max-width: 32ch; }
+.stn-scan { padding: var(--space-lg); }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .stn-stocktake { grid-template-columns: minmax(0, 1fr); }
+  .stn-find { padding-left: 0; padding-top: var(--space-md); border-left: none; border-top: 1px solid var(--admin-line); }
+}
+@media (max-width: 768px) {
+  .stn-stocktake { padding: var(--space-md); }
+  .stn-selbar { padding: 10px var(--space-md); }
+  .stn-selbar__print { margin-left: 0; flex: 1 1 100%; }
+  .stn-detail-actions { width: 100%; }
+  .stn-detail-actions > .crm-btn { flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .stn-choice { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stn-selbar, .stn-notice { animation: none; }
+  .stn-progress span { transition: none; }
+}
+
+/* ── The physical label: 5 cm wide × 10 cm high ─────────────────────────────
+   Height budget, worst case (190-character name: 6 pt on up to 7 lines + brand/model on
+   1 line): 7 padding + 17.1 logo + 39 QR + 17.8 name + 3.8 caption + 4.9 ID
+   + 7.3 meta = 97 mm, under 100 mm. Verified by measuring in the browser. */
+.stn-label {
+  box-sizing: border-box;
+  width: 50mm;
+  height: 100mm;
+  padding: 3.5mm 3.5mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: #fff;
+  color: #0A1A35;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  break-inside: avoid;
+}
+.stn-label__logo { display: block; width: 34mm; height: 17.12mm; flex: none; }
+.stn-label__qr { display: block; width: 37mm; height: 37mm; margin-top: 2mm; flex: none; }
+.stn-label__name {
+  margin-top: 2mm;
+  width: 100%;
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  flex: none;
+}
+.stn-label__name.is-long { font-size: 8pt; -webkit-line-clamp: 3; line-clamp: 3; }
+.stn-label__name.is-xlong { font-size: 7pt; -webkit-line-clamp: 5; line-clamp: 5; }
+.stn-label__name.is-xxlong { font-size: 6pt; -webkit-line-clamp: 7; line-clamp: 7; }
+.stn-label__idcap {
+  margin-top: 1.5mm;
+  font-size: 5.5pt;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4B5A73;
+  flex: none;
+}
+.stn-label__id {
+  font-size: 11.5pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #0A1A35;
+  flex: none;
+}
+.stn-label__meta {
+  margin: auto 0 0;
+  width: 100%;
+  padding-top: 1.4mm;
+  border-top: 0.25mm solid #C9D2E0;
+  font-size: 7pt;
+  line-height: 1.25;
+  color: #24324A;
+  flex: none;
+}
+.stn-label__meta div { display: flex; justify-content: center; gap: 1mm; min-width: 0; }
+.stn-label__meta dt { font-weight: 600; color: #4B5A73; flex: none; }
+.stn-label__meta dt::after { content: ':'; }
+.stn-label__meta dd {
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Very long names take the room; brand/model then keeps to one line. */
+.stn-label--dense .stn-label__meta dd { -webkit-line-clamp: 1; line-clamp: 1; }
+
+/* ── Print page (screen preview + print) ───────────────────────────────── */
+.stn-print-page { display: block; min-height: 100vh; padding: 0 0 48px; background: var(--admin-bg); }
+.stn-print-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  background: var(--admin-raised);
+  border-bottom: 1px solid var(--admin-line-strong);
+}
+.stn-print-bar__info { flex: 1 1 220px; min-width: 0; }
+.stn-print-bar__info h1 { font-size: var(--fs-lg); font-weight: 800; color: var(--text-primary); }
+.stn-print-bar__info p { font-size: var(--fs-xs); color: var(--text-muted); }
+.stn-print-help {
+  margin: 16px clamp(16px, 4vw, 40px) 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--admin-line-strong);
+  background: var(--admin-wash-1);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.stn-print-page > .crm-state { margin: 16px clamp(16px, 4vw, 40px) 0; }
+.stn-print-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8mm;
+  padding: 24px clamp(16px, 4vw, 40px);
+}
+.stn-print-sheet .stn-label { box-shadow: 0 0 0 1px rgba(10, 26, 53, 0.12), 0 4px 14px rgba(10, 26, 53, 0.18); }
+
+@media print {
+  .stn-print-bar, .stn-print-help, .stn-print-page > .crm-state { display: none !important; }
+  .stn-print-page { min-height: 0; padding: 0; background: #fff; }
+  .stn-print-sheet { display: block; padding: 0; gap: 0; }
+  .stn-print-sheet .stn-label { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+  .stn-print-sheet .stn-label:last-child { break-after: auto; page-break-after: auto; }
+}
+
+/* Long names / brands stay two lines in the table; the full text is in the tooltip and on the asset page. */
+.stn-clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

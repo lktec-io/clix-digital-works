@@ -113,7 +113,9 @@ All three are loaded through one Google Fonts request in `index.html`, with `dis
 
 ## 9. Responsive QA
 
-SWEEP_RESULTS
+Automated sweep with headless Chrome on the production build (`vite preview`):
+- **Scope:** 12 routes × 12 widths = **144 checks**. Routes: `/`, `/services`, `/solutions`, `/portfolio`, `/about`, `/team`, `/blog`, `/contact`, `/privacy`, `/terms`, `/sitemap` and a 404. Widths: 320, 360, 375, 390, 412, 430, 768, 820, 1024, 1280, 1440 and 1600 px.
+- **Result:** **144 / 144 passed**, with no horizontal overflow and no console errors.
 
 Visual checks:
 - Header, mega menus (About Us, Services) and home at 1440.

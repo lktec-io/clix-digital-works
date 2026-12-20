@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiLock, FiUser, FiLogIn, FiAlertCircle } from 'react-icons/fi';
 import { useAdminAuth } from '../../context/AdminAuthContext';
@@ -10,14 +10,20 @@ export default function AdminLogin() {
   const { login, loading, error } = useAdminAuth();
   useAdminTheme(); // sign-in screen honours the saved theme
   const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState({ username: '', password: '' });
+
+  // Return to the admin page that sent us here (e.g. a scanned QR label).
+  // Only same-site /admin/ paths are accepted, so this can't redirect elsewhere.
+  const from = location.state?.from;
+  const returnTo = typeof from === 'string' && /^\/admin\/[^/]/.test(from) && !from.startsWith('/admin/login') ? from : '/admin';
 
   const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
   const onSubmit = async (e) => {
     e.preventDefault();
     const ok = await login(form.username, form.password);
-    if (ok) navigate('/admin');
+    if (ok) navigate(returnTo, { replace: true });
   };
 
   return (

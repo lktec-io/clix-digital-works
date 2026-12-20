@@ -23,6 +23,14 @@ export const API = {
   payments:            `${BASE}/api/admin/payments`,
   expenses:            `${BASE}/api/admin/expenses`,
   expensesSummary:     `${BASE}/api/admin/expenses-summary`,
+
+  // Stationery asset & equipment inventory (admin-only)
+  stationeryOptions:   `${BASE}/api/admin/stationery/options`,
+  stationerySummary:   `${BASE}/api/admin/stationery/summary`,
+  stationeryAssets:    `${BASE}/api/admin/stationery/assets`,
+  stationeryAssetIds:  `${BASE}/api/admin/stationery/assets-ids`,
+  stationeryLabels:    `${BASE}/api/admin/stationery/labels`,
+  stationeryScan:      `${BASE}/api/admin/stationery/scan`,
 };
 
 export async function apiFetch(url, options = {}) {
