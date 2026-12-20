@@ -256,7 +256,7 @@ export default function ProjectVisual({ project, eager = false }) {
 
   const Draw = KINDS[project.kind] || KINDS.dashboard;
   return (
-    <div className="pv" style={{ '--pv-accent': project.accent || '#3B7DFF' }} aria-hidden="true">
+    <div className="pv" style={{ '--pv-accent': project.accent || '#22C55E' }} aria-hidden="true">
       <svg viewBox={`0 0 ${W} ${H}`} className="pv__svg" preserveAspectRatio="xMidYMid slice" focusable="false">
         <Draw />
       </svg>

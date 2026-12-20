@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiMessageSquare, FiCode, FiShield, FiLifeBuoy } from 'react-icons/fi';
+import { FiArrowUpRight, FiMessageSquare, FiCode, FiShield, FiLifeBuoy } from 'react-icons/fi';
 import Services from '../sections/Services';
 import Process from '../sections/Process';
 import Contact from '../sections/Contact';
 import PageHero from '../components/PageHero';
 import CtaBand from '../components/CtaBand';
+import Faq from '../components/Faq';
+import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import SEO from '../components/SEO';
 import { useQuoteModal } from '../context/QuoteModalContext';
 import { buildBreadcrumbs, buildFAQ } from '../utils/seo';
@@ -15,7 +17,7 @@ const BREADCRUMB_SCHEMA = buildBreadcrumbs([
   { name: 'Services', path: '/services' },
 ]);
 
-const FAQ_SCHEMA = buildFAQ([
+const FAQS = [
   {
     q: 'How much does it cost to build a website in Tanzania?',
     a: 'Website costs depend on complexity. A professional business site starts from TZS 500,000, while custom web applications range from TZS 1,500,000 upward. We provide a free, detailed quote within 24 hours — contact us to get started.',
@@ -40,7 +42,9 @@ const FAQ_SCHEMA = buildFAQ([
     q: 'Do you offer cloud hosting and server management?',
     a: 'Yes. We host and look after your system for you — daily automatic backups, a secure connection for your visitors, performance monitored around the clock, and a 99.9% uptime commitment.',
   },
-]);
+];
+
+const FAQ_SCHEMA = buildFAQ(FAQS);
 
 const PAGE_SCHEMA = [BREADCRUMB_SCHEMA, FAQ_SCHEMA];
 
@@ -65,37 +69,49 @@ export default function ServicesPage() {
       />
 
       <PageHero
-        crumb="Services"
+        crumbs={[{ label: 'Services' }]}
         eyebrow="What we offer"
         title={<>Complete digital services, <span className="gradient-text">built around your business</span></>}
         subtitle="From your first website to a complete business platform — we design, build, host and support the software your organisation runs on."
         actions={(
           <>
-            <Link to="/contact" className="btn btn-primary btn-lg">
-              Start a Project <FiArrowRight size={18} />
+            <Link to="/contact" className="btn-arrow">
+              <span className="btn-arrow__label">Start a Project</span>
+              <span className="btn-arrow__tile" aria-hidden="true"><FiArrowUpRight size={18} /></span>
             </Link>
             <button type="button" className="btn btn-outline btn-lg" onClick={openModal}>
               Get a Free Quote
             </button>
           </>
         )}
-        aside={(
-          <div className="facts-panel">
-            <div className="facts-panel__head"><span>Every engagement</span><span>clix</span></div>
-            <ul className="facts-panel__list">
-              {FACTS.map(({ Icon, title, text }) => (
-                <li key={title} className="facts-panel__item">
-                  <span className="icon-tile"><Icon size={17} aria-hidden="true" /></span>
-                  <div><strong>{title}</strong><span>{text}</span></div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       />
+
+      {/* Every engagement — restated from the services content. */}
+      <section className="section section--light section--white engage" aria-labelledby="engage-title">
+        <div className="container">
+          <Reveal className="page-intro">
+            <span className="section-label">Every engagement</span>
+            <h2 id="engage-title" className="section-title">What you can expect <span>from every project</span></h2>
+            <p>
+              Whichever service you choose, the way we work stays the same: we listen first, build what
+              fits, hand the finished system over to you, and stay on to support it.
+            </p>
+          </Reveal>
+          <RevealGroup className="steps engage__grid" style={{ '--steps': 4 }} stagger={0.08}>
+            {FACTS.map(({ Icon, title, text }) => (
+              <RevealItem key={title} className="step">
+                <span className="step__num" aria-hidden="true"><Icon size={18} /></span>
+                <h3 className="step__title">{title}</h3>
+                <p className="step__text">{text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
 
       <Services />
       <Process />
+      <Faq items={FAQS} title={<>Questions <span>clients often ask</span></>} />
       <CtaBand />
       <Contact />
     </motion.div>

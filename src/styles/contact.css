@@ -62,8 +62,8 @@
 }
 
 .contact-card--primary {
-  background: #0F7A5A;
-  border-color: #0F7A5A;
+  background: #11803F;
+  border-color: #11803F;
 }
 
 .contact-card--primary:hover { background: #0C6B4E; border-color: #0C6B4E; }
@@ -189,7 +189,7 @@
 .contact-section .form-input:focus {
   background: var(--paper);
   border-color: var(--accent-deep);
-  box-shadow: 0 0 0 4px rgba(31, 91, 224, 0.12);
+  box-shadow: 0 0 0 4px rgba(17, 128, 63, 0.12);
 }
 
 .contact-section .form-input::placeholder { color: #8090A6; }
@@ -219,7 +219,7 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(31, 91, 224, 0.35);
+  text-decoration-color: rgba(17, 128, 63, 0.35);
 }
 
 /* ---- Success ---- */

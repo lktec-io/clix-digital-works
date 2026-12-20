@@ -692,11 +692,15 @@ ul, ol {
   letter-spacing: -0.025em;
 }
 
-/* The technical register. Space Mono everywhere it appears, enforced. */
+/* The technical register: Space Grotesk on labels, eyebrows, identifiers
+   and metadata — never on running text. Enforced so older component rules
+   cannot pull these back to another face. */
 .site :is(.section-label, .eyebrow, .mono, .badge, .kicker, .meta-mono, .form-label) {
-  font-family: Space Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-               Liberation Mono, Courier New, monospace !important;
+  font-family: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif !important;
 }
+
+/* Anchor targets clear the fixed header (menus deep-link to #ids). */
+.site [id] { scroll-margin-top: calc(var(--navbar-height) + 20px); }
 
 .site .section {
   padding: var(--section-pad) 0;
@@ -719,8 +723,9 @@ ul, ol {
 }
 
 .site .section-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 /* Split header: title left, supporting copy + action right. */
@@ -756,12 +761,13 @@ ul, ol {
 }
 
 .site .btn-primary {
-  background: linear-gradient(180deg, #2C68EE 0%, var(--accent-deep) 100%);
+  background: linear-gradient(180deg, #16934A 0%, var(--accent-deep) 100%);
+  border-color: var(--accent-deep);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, var(--shadow-accent);
 }
 
 .site .btn-primary:hover {
-  background: linear-gradient(180deg, #3A74F5 0%, #2563EB 100%);
+  background: linear-gradient(180deg, #18A052 0%, #138A45 100%);
   transform: translateY(-1px);
 }
 
@@ -806,16 +812,16 @@ ul, ol {
   --border: var(--paper-200);
   --border-strong: var(--paper-300);
   --border-soft: var(--paper-100);
-  /* Darker teal/blue so small labels clear 4.5:1 on white. */
-  --secondary: #077A60;
-  --secondary-bright: #077A60;
-  --secondary-dim: rgba(7, 122, 96, 0.08);
-  --secondary-line: rgba(7, 122, 96, 0.22);
-  --accent: #1F5BE0;
-  --accent-bright: #1A4FC4;
-  --accent-dim: rgba(31, 91, 224, 0.07);
-  --accent-line: rgba(31, 91, 224, 0.22);
-  --gradient-accent: linear-gradient(120deg, #1F5BE0 0%, #0A8C6E 100%);
+  /* Deep green so small labels and links clear 4.5:1 on white. */
+  --secondary: #11803F;
+  --secondary-bright: #11803F;
+  --secondary-dim: rgba(17, 128, 63, 0.08);
+  --secondary-line: rgba(17, 128, 63, 0.24);
+  --accent: #11803F;
+  --accent-bright: #0E6B35;
+  --accent-dim: rgba(17, 128, 63, 0.08);
+  --accent-line: rgba(17, 128, 63, 0.24);
+  --gradient-accent: linear-gradient(120deg, #0A2342 0%, #11803F 100%);
   --shadow-sm: 0 1px 2px rgba(15, 27, 49, 0.06);
   --shadow-md: 0 12px 30px -14px rgba(15, 27, 49, 0.18), 0 2px 6px -2px rgba(15, 27, 49, 0.06);
   --shadow-lg: 0 30px 60px -28px rgba(15, 27, 49, 0.28);
@@ -829,7 +835,7 @@ ul, ol {
 
 .section--white { background: var(--paper); }
 
-.section--light ::selection { background: rgba(31, 91, 224, 0.18); color: var(--ink-900); }
+.section--light ::selection { background: rgba(34, 197, 94, 0.22); color: var(--ink-900); }
 
 .section--light .btn-outline { color: var(--ink-900); }
 .section--light .btn-outline:hover { color: var(--accent-deep); }
@@ -837,6 +843,7 @@ ul, ol {
 /* Solid dark band (opaque, sits over the fixed backdrop). */
 .section--ink {
   background: var(--navy-900);
+  color: var(--text-primary);
   isolation: isolate;
 }
 
@@ -962,4 +969,66 @@ ul, ol {
     transform: none;
     transition: none;
   }
+}
+
+.site ::selection { background: rgba(34, 197, 94, 0.3); color: #fff; }
+
+/* ---- Arrow button ----
+   A primary action paired with a separate arrow tile (a label block plus a
+   square arrow, 6px radius rather than pills). The tile turns on hover. */
+.btn-arrow {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 50px;
+  text-decoration: none;
+}
+
+.btn-arrow__label,
+.btn-arrow__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--accent-deep);
+  color: #fff;
+  transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.btn-arrow__label {
+  padding: 0 22px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.btn-arrow__tile { width: 50px; flex-shrink: 0; }
+.btn-arrow__tile svg { transition: transform 0.3s var(--ease-out); }
+
+.btn-arrow:hover .btn-arrow__label,
+.btn-arrow:hover .btn-arrow__tile { background: #138A45; }
+.btn-arrow:hover .btn-arrow__tile svg { transform: rotate(45deg); }
+.btn-arrow:active .btn-arrow__label,
+.btn-arrow:active .btn-arrow__tile { transform: translateY(1px); }
+
+.btn-arrow--sm { min-height: 42px; }
+.btn-arrow--sm .btn-arrow__label { padding: 0 16px; font-size: 0.88rem; }
+.btn-arrow--sm .btn-arrow__tile { width: 42px; }
+
+@media (max-width: 640px) {
+  .hero-actions .btn-arrow { width: 100%; }
+  .hero-actions .btn-arrow__label { flex: 1; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

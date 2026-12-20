@@ -167,3 +167,39 @@
   .svc-card { padding: 22px 20px 20px; }
   .svc-cta .btn { flex: 1 1 100%; }
 }
+
+/* ---- v3: audience line + per-card action ---- */
+.svc-card__for {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.svc-card__for svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+.svc-card__for strong { color: var(--text-primary); font-weight: 600; }
+
+.svc-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 36px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.svc-card__cta svg { transition: transform 0.25s var(--ease-out); }
+.svc-card__cta:hover svg { transform: translateX(3px); }
+
+/* A deep-linked service (/services#slug) is briefly highlighted. */
+.svc-card.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim), var(--shadow-md);
+}

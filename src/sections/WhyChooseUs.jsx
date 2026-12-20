@@ -1,13 +1,9 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   FiAward, FiCpu, FiHeadphones, FiTrendingUp, FiShield, FiTarget,
   FiGitBranch, FiMapPin, FiLifeBuoy, FiActivity, FiArrowRight,
 } from 'react-icons/fi';
-import TeamPhoto from '../components/TeamPhoto';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
-import { EASE } from '../utils/motion';
-import { TEAM } from '../data/team';
 import '../styles/whychooseus.css';
 
 const REASONS = [
@@ -52,31 +48,12 @@ const COMMITMENTS = [
   { icon: FiMapPin, label: 'Built in Mbeya, Tanzania' },
 ];
 
-const FOUNDER = TEAM.find(m => m.id === 'founder-ceo');
-
 export default function WhyChooseUs() {
   return (
     <section className="section section--light why-section" id="why">
       <div className="container">
         <div className="why-layout">
-          {FOUNDER && (
-            <motion.figure
-              className="why-founder"
-              initial={{ opacity: 0, clipPath: 'inset(12% 0 0 0 round 8px)' }}
-              whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0 round 8px)' }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1, ease: EASE }}
-            >
-              <TeamPhoto src={FOUNDER.image} name={FOUNDER.name} role={FOUNDER.role} />
-              <figcaption className="why-founder__caption">
-                <p className="why-founder__quote">{FOUNDER.bio}</p>
-                <span className="why-founder__name">{FOUNDER.name}</span>
-                <span className="why-founder__role meta-mono">{FOUNDER.role}</span>
-              </figcaption>
-            </motion.figure>
-          )}
-
-          <div className="why-main">
+          <div className="why-intro">
             <Reveal>
               <span className="section-label">Why Clix</span>
               <h2 className="section-title">
@@ -97,6 +74,14 @@ export default function WhyChooseUs() {
               ))}
             </RevealGroup>
 
+            <Reveal>
+              <Link to="/team" className="btn-text">
+                Meet the team <FiArrowRight size={15} />
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="why-main">
             <RevealGroup className="why-grid" stagger={0.07}>
               {REASONS.map(reason => (
                 <RevealItem key={reason.title} className="why-card">
@@ -108,12 +93,6 @@ export default function WhyChooseUs() {
                 </RevealItem>
               ))}
             </RevealGroup>
-
-            <Reveal>
-              <Link to="/about" className="btn-text">
-                Meet the team <FiArrowRight size={15} />
-              </Link>
-            </Reveal>
           </div>
         </div>
       </div>

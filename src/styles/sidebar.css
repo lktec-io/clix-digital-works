@@ -18,12 +18,12 @@
 
 .mnav-panel {
   position: fixed;
-  top: calc(var(--navbar-height) + 8px);
+  top: calc(var(--header-full) + 8px);
   right: 16px;
   z-index: calc(var(--z-modal) - 5);
   width: min(300px, calc(100vw - 32px));
-  max-height: calc(100vh - var(--navbar-height) - 24px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - var(--navbar-height) - 24px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100vh - var(--header-full) - 24px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - var(--header-full) - 24px - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -100,7 +100,7 @@
 
 .mnav-link.is-active {
   color: var(--text-primary);
-  background: rgba(59, 125, 255, 0.10);
+  background: rgba(34, 197, 94, 0.10);
 }
 
 /* 2px rail marks the current page — readable without turning the row into a
@@ -207,3 +207,50 @@
 .mnav-link { font-weight: 500; }
 .mnav-link.is-active { font-weight: 600; }
 .mnav-panel { background-color: #0A1222; }
+
+/* ---- Redesign v3: navy panel, expandable sections ---- */
+.mnav-panel {
+  background-color: var(--navy-900);
+  width: min(340px, calc(100vw - 32px));
+}
+
+.mnav-nav li + li .mnav-link { border-top: 0; }
+.mnav-item + .mnav-item { border-top: 1px solid var(--border-soft); }
+
+.mnav-row { display: flex; align-items: stretch; }
+.mnav-row .mnav-link { flex: 1; min-width: 0; }
+
+.mnav-toggle {
+  width: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.mnav-toggle svg { transition: transform 0.22s var(--ease-out); }
+.mnav-toggle:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
+.mnav-item.is-open .mnav-toggle { color: var(--accent-bright); }
+.mnav-item.is-open .mnav-toggle svg { transform: rotate(180deg); }
+
+.mnav-sub {
+  overflow: hidden;
+  margin: 0 0 6px 12px;
+  border-left: 1px solid var(--accent-line);
+}
+
+.mnav-sub__link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.mnav-sub__link:hover,
+.mnav-sub__link:focus-visible { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }

@@ -18,9 +18,10 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(47, 211, 172, 0.22), transparent 60%),
-    linear-gradient(120deg, #133A9E 0%, #1F5BE0 55%, #2C6BEA 100%);
-  box-shadow: 0 40px 90px -40px rgba(31, 91, 224, 0.7);
+    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(74, 222, 128, 0.22), transparent 60%),
+    linear-gradient(120deg, #0A2342 0%, #10284F 40%, #11803F 100%);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  box-shadow: 0 40px 90px -40px rgba(17, 128, 63, 0.6);
 }
 
 .cta-band__lines {

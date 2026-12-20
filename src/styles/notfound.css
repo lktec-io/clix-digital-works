@@ -18,7 +18,7 @@
   position: absolute;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(25, 195, 155, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.06) 0%, transparent 70%);
   top: -100px;
   right: -100px;
   border-radius: 50%;
@@ -30,7 +30,7 @@
   position: absolute;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(59, 125, 255, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.06) 0%, transparent 70%);
   bottom: -100px;
   left: -100px;
   border-radius: 50%;
@@ -81,7 +81,7 @@
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  box-shadow: 0 0 40px rgba(59, 125, 255, 0.15);
+  box-shadow: 0 0 40px rgba(34, 197, 94, 0.15);
 }
 
 .notfound-title {
@@ -127,8 +127,8 @@
 
 .notfound-quick-link:hover {
   color: var(--accent);
-  border-color: rgba(59, 125, 255, 0.3);
-  background: rgba(59, 125, 255, 0.05);
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.05);
 }
 
 /* Responsive */

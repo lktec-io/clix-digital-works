@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiCheck, FiTrendingUp } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiArrowUpRight, FiSearch, FiX } from 'react-icons/fi';
+import ProjectModal from '../components/ProjectModal';
 import ProjectVisual from '../components/ProjectVisual';
 import { Reveal } from '../components/Reveal';
 import { EASE } from '../utils/motion';
@@ -57,7 +58,7 @@ function Spotlight() {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onOpen }) {
   return (
     <motion.article
       className="work-card"
@@ -76,26 +77,15 @@ function ProjectCard({ project }) {
       <div className="work-card__body">
         <span className="work-card__category meta-mono">{project.category}</span>
         <h3 className="work-card__title">{project.title}</h3>
-
-        <dl className="work-card__story">
-          <div>
-            <dt>Challenge</dt>
-            <dd>{project.problem}</dd>
-          </div>
-          <div>
-            <dt>What we built</dt>
-            <dd>{project.description}</dd>
-          </div>
-        </dl>
-
-        <p className="work-card__impact">
-          <FiTrendingUp size={15} aria-hidden="true" />
-          <span>{project.impact}</span>
-        </p>
-
+        <p className="work-card__problem">{project.problem}</p>
         <ul className="work-card__caps" aria-label="Capabilities">
           {project.capabilities.map(t => <li key={t} className="chip">{t}</li>)}
         </ul>
+        <button type="button" className="btn-arrow btn-arrow--sm work-card__open" onClick={() => onOpen(project)}>
+          <span className="btn-arrow__label">View details</span>
+          <span className="btn-arrow__tile" aria-hidden="true"><FiArrowUpRight size={16} /></span>
+          <span className="sr-only"> — {project.title}</span>
+        </button>
       </div>
     </motion.article>
   );
@@ -108,12 +98,19 @@ function ProjectCard({ project }) {
  */
 export default function Portfolio({ compact = false }) {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [query, setQuery] = useState('');
+  const [openProject, setOpenProject] = useState(null);
+  const closeProject = useCallback(() => setOpenProject(null), []);
+  const q = query.trim().toLowerCase();
 
   const filtered = compact
     ? PROJECTS.slice(0, 3)
     : activeCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter(p => p.tags.includes(activeCategory));
+  const visible = q
+    ? filtered.filter(p => [p.title, p.category, p.description, p.problem, ...p.capabilities].join(' ').toLowerCase().includes(q))
+    : filtered;
 
   return (
     <section className="section section--ink portfolio-section" id="portfolio">
@@ -142,6 +139,25 @@ export default function Portfolio({ compact = false }) {
         <Spotlight />
 
         {!compact && (
+          <div className="work-search">
+            <FiSearch size={18} className="work-search__icon" aria-hidden="true" />
+            <input
+              type="search"
+              className="work-search__input"
+              placeholder="Search projects — e.g. school, accounting, mobile"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              aria-label="Search projects"
+            />
+            {query && (
+              <button type="button" className="work-search__clear" onClick={() => setQuery('')} aria-label="Clear search">
+                <FiX size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
+
+        {!compact && (
           <div className="portfolio-filters" role="group" aria-label="Filter projects by category">
             {CATEGORIES.map(cat => (
               <button
@@ -162,9 +178,19 @@ export default function Portfolio({ compact = false }) {
 
         <motion.div className={`work-grid${compact ? ' work-grid--compact' : ''}`} layout>
           <AnimatePresence mode="popLayout">
-            {filtered.map(project => <ProjectCard key={project.id} project={project} />)}
+            {visible.map(project => <ProjectCard key={project.id} project={project} onOpen={setOpenProject} />)}
           </AnimatePresence>
         </motion.div>
+
+        {visible.length === 0 && (
+          <p className="work-empty" role="status">
+            No projects match “{query}”. Try another word, or <button type="button" onClick={() => { setQuery(''); setActiveCategory('All'); }}>show all projects</button>.
+          </p>
+        )}
+
+        <AnimatePresence>
+          {openProject && <ProjectModal key={openProject.id} project={openProject} onClose={closeProject} />}
+        </AnimatePresence>
 
         <Reveal className="portfolio-cta">
           {compact && (

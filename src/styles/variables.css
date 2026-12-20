@@ -180,3 +180,107 @@
     --grid-size: 40px;
   }
 }
+
+
+/* =============================================================
+   PUBLIC SITE PALETTE — navy + Clix green (redesign v3, 2026-12)
+   -------------------------------------------------------------
+   Declared on `.site` (the public wrapper in App.jsx), NOT on
+   :root, so the admin CRM — which reads :root — keeps exactly the
+   tokens it was signed off with. Every public stylesheet reads the
+   same token names, so this block is the whole recolour.
+
+   Roles
+     navy      page, header, dark bands (a true navy, not black)
+     green     brand + interaction: links, active states, actions
+               --accent-deep #11803F is the button fill: white on it
+               is 5.0:1 (AA). Bright greens are for text on navy only.
+   Fonts
+     display  Plus Jakarta Sans   hero, page and section titles
+     primary  Inter               body, navigation, buttons, forms
+     tech     Space Grotesk       labels, eyebrows, identifiers
+   ============================================================= */
+.site {
+  /* Navy scale */
+  --navy-950: #061229;
+  --navy-900: #0A1A35;
+  --navy-850: #0D2142;
+  --navy-800: #10284F;
+  --navy-700: #17345F;
+
+  /* Clix green scale */
+  --green-300: #86EFAC;
+  --green-400: #4ADE80;
+  --green-500: #22C55E;
+  --green-600: #16A34A;
+  --green-700: #11803F;
+  --green-800: #0E6B35;
+
+  --primary: #0A2342;
+  --primary-light: #14365F;
+  --primary-dark: #061829;
+
+  --accent: var(--green-500);
+  --accent-bright: var(--green-400);
+  --accent-deep: var(--green-700);
+  --accent-dim: rgba(34, 197, 94, 0.12);
+  --accent-line: rgba(34, 197, 94, 0.34);
+
+  --secondary: var(--green-400);
+  --secondary-bright: var(--green-300);
+  --secondary-dim: rgba(74, 222, 128, 0.12);
+  --secondary-line: rgba(74, 222, 128, 0.3);
+
+  --bg: var(--navy-950);
+  --bg-elevated: #0B1C38;
+  --bg-section: var(--navy-900);
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --bg-inset: rgba(3, 10, 24, 0.55);
+
+  --text-primary: #F1F5FA;
+  --text-secondary: #B4C0D3;
+  --text-muted: #8D9DB6;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-soft: rgba(255, 255, 255, 0.06);
+
+  --gradient-primary: linear-gradient(135deg, #10284F 0%, #061229 100%);
+  --gradient-accent: linear-gradient(120deg, #86EFAC 0%, #22C55E 100%);
+  --gradient-blue: linear-gradient(140deg, #4ADE80 0%, #11803F 100%);
+  --gradient-glow: radial-gradient(ellipse at center, rgba(34, 197, 94, 0.12) 0%, transparent 70%);
+  --gradient-hero: radial-gradient(ellipse 55% 50% at 75% 30%, rgba(34, 197, 94, 0.1) 0%, transparent 65%),
+                   radial-gradient(ellipse 45% 40% at 10% 80%, rgba(23, 52, 95, 0.6) 0%, transparent 65%);
+
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --grid-line-strong: rgba(255, 255, 255, 0.07);
+
+  --shadow-md: 0 12px 30px -14px rgba(2, 10, 24, 0.7);
+  --shadow-lg: 0 30px 70px -26px rgba(2, 10, 24, 0.8);
+  --shadow-xl: 0 50px 100px -32px rgba(2, 10, 24, 0.85);
+  --shadow-accent: 0 8px 22px -8px rgba(17, 128, 63, 0.6);
+  --shadow-glow-green: 0 0 0 1px var(--secondary-line);
+  --shadow-glow-cyan: 0 0 0 1px var(--accent-line);
+
+  --font-mono: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-tech: var(--font-mono);
+
+  /* Header geometry (see navbar.css) */
+  --brandbar-h: 72px;
+  --navbar-height: 54px;
+  --header-full: calc(var(--brandbar-h) + var(--navbar-height));
+}
+
+@media (max-width: 1080px) {
+  .site {
+    --brandbar-h: 64px;
+    --navbar-height: 64px;
+    --header-full: 64px;
+  }
+}
+
+/* The page behind the public site matches its navy (overscroll edges). */
+body:has(> #root > .site) { background: #061229; }

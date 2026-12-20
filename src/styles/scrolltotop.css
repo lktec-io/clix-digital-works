@@ -11,12 +11,12 @@
   align-items: center;
   justify-content: center;
   z-index: calc(var(--z-navbar) - 1);
-  box-shadow: 0 4px 20px rgba(25, 195, 155, 0.4);
+  box-shadow: 0 4px 20px rgba(74, 222, 128, 0.4);
   transition: box-shadow var(--transition-base);
 }
 
 .scroll-to-top:hover {
-  box-shadow: 0 8px 32px rgba(25, 195, 155, 0.6);
+  box-shadow: 0 8px 32px rgba(74, 222, 128, 0.6);
 }
 
 @media (max-width: 768px) {

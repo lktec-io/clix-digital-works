@@ -1,195 +1,397 @@
 /* =============================================================
-   NAVBAR — fixed, flat, precise.
-   Transparent over the hero; on scroll it resolves into a solid
-   bar with a single hairline. No glow, no pill nav.
+   SITE HEADER — two tiers (brand bar + navigation bar).
+   Layout pattern: a brand bar naming the organisation, then a
+   navigation bar of section links with mega panels. Scrolling
+   folds the brand bar away; the navigation bar stays.
+   Heights are tokens in variables.css (.site block):
+     --brandbar-h, --navbar-height (nav bar), --header-full.
    ============================================================= */
 
-.navbar {
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: var(--z-navbar);
-  height: var(--navbar-height);
-  display: flex;
-  align-items: center;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background var(--transition-base), border-color var(--transition-base),
-              backdrop-filter var(--transition-base);
+  transform: translateY(0);
+  transition: transform 0.38s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 
-.navbar-scrolled {
-  background: rgba(6, 10, 20, 0.82);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-bottom-color: var(--border);
+/* Fold the brand bar up; the nav bar becomes the top edge. */
+.site-header.is-scrolled {
+  transform: translateY(calc(-1 * var(--brandbar-h)));
+  box-shadow: 0 14px 34px -22px rgba(2, 10, 24, 0.85);
 }
 
-.navbar-container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-xl);
+/* ---------- Tier 1: brand bar ---------- */
+.brandbar {
+  height: var(--brandbar-h);
+  background: var(--navy-900);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brandbar__inner {
+  height: 100%;
   display: flex;
   align-items: center;
   gap: var(--space-lg);
 }
 
-/* ---- Logo ---- */
-.navbar-logo {
+.brandbar__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  min-height: 44px;
+  min-width: 0;
   text-decoration: none;
-  flex-shrink: 0;
   border-radius: var(--radius-md);
 }
 
-.logo-mark {
+.brandbar__name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.brandbar__name strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brandbar__name small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brandbar__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  margin-left: auto;
+}
+
+.brandbar__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.brandbar__contact-item small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.brandbar__contact-item:hover { color: var(--accent-bright); }
+
+.brandbar__contact-icon {
   width: 34px;
   height: 34px;
-  background: var(--gradient-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+}
+
+.brandbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-left: var(--space-lg);
+  border-left: 1px solid var(--border);
+}
+
+.brandbar__actions .btn-sm { min-height: 40px; padding: 9px 16px; }
+
+.brandbar__wa { display: none; }
+
+/* ---------- Logo mark ---------- */
+.logo-mark {
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
-  font-weight: 900;
-  color: #fff;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.navbar-logo:hover .logo-mark {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-accent);
-}
-
-.logo-text {
-  display: flex;
-  align-items: baseline;
-  gap: 3px;
-}
-
-.logo-main {
-  font-size: var(--fs-lg);
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.03em;
+  color: #fff;
+  background: linear-gradient(140deg, var(--green-400) 0%, var(--green-600) 55%, var(--green-700) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 16px -6px rgba(17, 128, 63, 0.7);
+  transition: transform var(--transition-base);
 }
 
-.logo-dot {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
+.brandbar__logo:hover .logo-mark { transform: translateY(-1px); }
+
+/* ---------- Tier 2: navigation bar ---------- */
+.navbar {
+  position: relative;
+  height: var(--navbar-height);
+  background: var(--navy-800);
+  border-bottom: 1px solid var(--border);
 }
 
-/* ---- Links ---- */
-.navbar-links {
+.navbar__inner {
+  height: 100%;
   display: flex;
   align-items: center;
+  gap: var(--space-md);
+}
+
+.navbar__mini-logo,
+.navbar__cta {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+  transition: opacity 0.25s var(--ease-out), visibility 0.25s;
+}
+
+.navbar__mini-logo .logo-mark { width: 32px; height: 32px; font-size: 16px; }
+
+.is-scrolled .navbar__mini-logo,
+.is-scrolled .navbar__cta {
+  opacity: 1;
+  visibility: visible;
+  width: auto;
+  overflow: visible;
+}
+
+.navbar__cta { margin-left: auto; min-height: 38px; padding: 8px 15px; }
+
+.navbar__list {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  flex: 1;
   gap: 2px;
-  margin: 0 auto;
+}
+
+.navbar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .nav-link {
-  position: relative;
-  display: block;
-  padding: 8px 12px;
-  font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
-  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.has-menu .nav-link { padding-right: 4px; }
+
+.nav-link:hover,
+.nav-link.is-open,
+.nav-link.is-active { color: var(--text-primary); }
+
+.nav-caret {
+  width: 26px;
+  height: 30px;
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
   transition: color var(--transition-fast), background var(--transition-fast);
 }
 
-.nav-link:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
-}
+.nav-caret svg { transition: transform 0.25s var(--ease-out); }
+.nav-caret:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+.nav-caret.is-open { color: var(--accent-bright); }
+.nav-caret.is-open svg { transform: rotate(180deg); }
 
-.nav-link.active {
-  color: var(--text-primary);
-}
-
-/* Active state is a measured rule under the label, aligned to the
-   text box rather than a floating dot. */
-.nav-link-indicator {
+/* Active section: a solid green rule along the bottom edge of the bar. */
+.nav-indicator {
   position: absolute;
-  bottom: -2px;
-  left: 12px;
-  right: 12px;
-  height: 2px;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
   background: var(--accent);
-  border-radius: 1px;
 }
 
-/* ---- CTA ---- */
-.navbar-cta {
+/* Hover preview of the same rule. */
+.navbar__item::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--border-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+
+.navbar__item:hover::after { transform: scaleX(1); }
+
+/* ---------- Mega panel ---------- */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--navy-850);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 30px 60px -30px rgba(2, 10, 24, 0.9);
+}
+
+.mega__inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 2.6fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding-top: 28px;
+  padding-bottom: 30px;
+}
+
+.mega__intro {
+  padding-right: clamp(1rem, 2vw, 2rem);
+  border-right: 1px solid var(--border);
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mega__eyebrow { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); }
+
+.mega__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.mega__text { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+
+.mega__cta {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+
+.mega__cta:hover { color: var(--text-primary); }
+
+.mega__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mega__grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.mega__tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-soft);
+  text-decoration: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform 0.25s var(--ease-out);
+}
+
+.mega__tile:hover,
+.mega__tile:focus-visible {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+.mega__icon {
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--accent-bright);
+  background: var(--accent-dim);
 }
 
-.navbar-cta .btn-sm {
-  padding: 9px 16px;
-  min-height: 38px;
-  font-size: var(--fs-sm);
+.mega__tile-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.mega__tile-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.mega__tile-desc { font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
+
+.mega-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-navbar) - 1);
+  background: rgba(3, 10, 22, 0.5);
 }
 
-/* ---- Hamburger ----
-   A 38px square control holding a deliberately small 17px mark. The visible
-   box stays compact and balanced against the 34px logo tile; an inset
-   pseudo-element extends the tap area to 44px without changing how it looks. */
+/* ---------- Hamburger (mobile) ---------- */
 .navbar-hamburger {
   display: none;
   position: relative;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  margin-left: auto;
   border-radius: var(--radius-md);
-  background: var(--bg-card);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
   color: var(--text-primary);
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
-.navbar-hamburger::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-}
+.navbar-hamburger:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--border-strong); }
+.navbar-hamburger.is-open { background: var(--accent-dim); border-color: var(--accent-line); }
 
-.navbar-hamburger:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
-}
-
-.navbar-hamburger.is-open {
-  background: var(--accent-dim);
-  border-color: var(--accent-line);
-}
-
-.burger {
-  position: relative;
-  display: block;
-  width: 17px;
-  height: 12px;
-}
+.burger { position: relative; display: block; width: 18px; height: 12px; }
 
 .burger__bar {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 1.5px;
+  height: 1.75px;
   border-radius: 1px;
   background: currentColor;
   transition: transform 0.18s var(--ease-out), opacity 0.12s linear;
@@ -199,151 +401,58 @@
 .burger__bar:nth-child(2) { top: 50%; transform: translateY(-50%); }
 .burger__bar:nth-child(3) { bottom: 0; }
 
-/* Fold into a close mark: outer bars meet in the middle and cross, the
-   middle bar drops out. One transform each, no layout change. */
-.navbar-hamburger.is-open .burger__bar:nth-child(1) {
-  transform: translateY(5.25px) rotate(45deg);
+.navbar-hamburger.is-open .burger__bar:nth-child(1) { transform: translateY(5.1px) rotate(45deg); }
+.navbar-hamburger.is-open .burger__bar:nth-child(2) { opacity: 0; transform: translateY(-50%) scaleX(0.4); }
+.navbar-hamburger.is-open .burger__bar:nth-child(3) { transform: translateY(-5.1px) rotate(-45deg); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .brandbar__contact-item:last-child { display: none; }
+  .nav-link { padding: 0 11px; font-size: 0.88rem; }
 }
 
-.navbar-hamburger.is-open .burger__bar:nth-child(2) {
-  opacity: 0;
-  transform: translateY(-50%) scaleX(0.4);
-}
-
-.navbar-hamburger.is-open .burger__bar:nth-child(3) {
-  transform: translateY(-5.25px) rotate(-45deg);
-}
-
-/* Mobile navigation lives in components/Sidebar.jsx + styles/sidebar.css */
-
-/* ---- Responsive ---- */
 @media (max-width: 1080px) {
-  .navbar-links,
-  .navbar-cta {
-    display: none;
+  /* One bar: logo, WhatsApp, menu. The nav bar's job moves to the panel. */
+  .navbar,
+  .brandbar__contact,
+  .brandbar__actions { display: none; }
+
+  .site-header.is-scrolled { transform: none; }
+
+  .brandbar {
+    background: rgba(8, 22, 44, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
-  .navbar-hamburger {
-    display: flex;
+  .brandbar__wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    border-radius: var(--radius-md);
+    color: var(--accent-bright);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-line);
   }
+
+  .navbar-hamburger { display: inline-flex; }
+  .brandbar__inner { gap: 10px; }
+
+  .site-header.is-mobile-open { z-index: calc(var(--z-modal) - 4); }
+  .site-header.is-mobile-open .brandbar { background: var(--navy-900); backdrop-filter: none; }
 }
 
-@media (max-width: 768px) {
-  .navbar-container {
-    padding: 0 var(--space-md);
-  }
+@media (max-width: 560px) {
+  .brandbar__name small { display: none; }
+  .logo-mark { width: 36px; height: 36px; font-size: 18px; }
+  .brandbar__name strong { font-size: 1.02rem; }
 }
 
 @media (max-width: 360px) {
-  .navbar-container {
-    padding: 0 14px;
-  }
-
-  .logo-dot {
-    display: none;
-  }
-
-  .logo-main {
-    font-size: var(--fs-base);
-  }
-
-  .logo-mark {
-    width: 30px;
-    height: 30px;
-    font-size: 15px;
-  }
+  .brandbar__name strong { font-size: 0.94rem; }
+  .brandbar__wa,
+  .navbar-hamburger { width: 40px; height: 40px; }
 }
-
-/* Logo is a link: give it a comfortable target without changing its look */
-.navbar-logo {
-  min-height: 44px;
-}
-
-/* ---- Header while the mobile panel is open ----
-   The bar resolves to its solid state so the panel reads as hanging off a
-   real header rather than floating over the page, and it sits above the
-   scrim so the hamburger stays tappable to close. */
-.navbar-menu-open {
-  z-index: calc(var(--z-modal) - 4);
-  background: #0B1222;
-  border-bottom-color: var(--border);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* ---- Mobile header proportions ---- */
-@media (max-width: 1080px) {
-  .navbar-container {
-    gap: var(--space-md);
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar-hamburger {
-    width: 36px;
-    height: 36px;
-  }
-}
-
-/* ---- Redesign 2026-12: type system + motion refinements ----
-   Display face on the wordmark, Inter on links, a hover rule that draws in
-   from the left, and a slightly deeper scrolled state. */
-.logo-mark {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 18px;
-  background: linear-gradient(140deg, #4B87FF 0%, #1F5BE0 60%, #1748B8 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 6px 16px -6px rgba(31, 91, 224, 0.7);
-}
-
-.logo-main {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  letter-spacing: -0.035em;
-}
-
-.logo-dot {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: -0.005em;
-  font-weight: 500;
-}
-
-.navbar-scrolled {
-  background: rgba(5, 9, 18, 0.8);
-  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.8);
-}
-
-.nav-link {
-  font-weight: 500;
-  font-size: 0.9rem;
-  letter-spacing: -0.005em;
-  padding: 8px 13px;
-}
-
-.nav-link:hover { background: transparent; }
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 13px;
-  right: 13px;
-  bottom: -2px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--border-strong);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--ease-out);
-}
-
-.nav-link:hover::after { transform: scaleX(1); }
-.nav-link.active::after { display: none; }
-
-.nav-link-indicator {
-  left: 13px;
-  right: 13px;
-  background: var(--gradient-accent);
-}
-
-.navbar-cta .btn-sm { font-weight: 600; }

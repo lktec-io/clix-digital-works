@@ -36,6 +36,7 @@ export default function ScrollReset({ behavior = 'instant' }) {
   const navigationType = useNavigationType();
   const frameRef = useRef(0);
   const startRef = useRef(0);
+  const lastPathRef = useRef(pathname);
 
   useLayoutEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -49,9 +50,33 @@ export default function ScrollReset({ behavior = 'instant' }) {
   }, []);
 
   useLayoutEffect(() => {
-    // Let in-page anchor targets (e.g. /contact#quote-form) win.
-    if (hash) return undefined;
+    // In-page anchor targets (e.g. /services#cybersecurity from the menus)
+    // win. The router does not scroll to them itself, and on a route change
+    // the target only exists once the incoming page has mounted, so poll for
+    // it briefly. `scroll-margin-top` in CSS clears the fixed header.
+    if (hash) {
+      let tries = 0;
+      let timer = 0;
+      const seek = () => {
+        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Brief highlight of the destination (CSS: .is-target).
+          el.classList.add('is-target');
+          window.setTimeout(() => el.classList.remove('is-target'), 2600);
+          return;
+        }
+        if (++tries < 20) timer = window.setTimeout(seek, 60);
+      };
+      // A new route keeps the outgoing page mounted for its 0.35s exit; wait
+      // it out so we do not find a same-named anchor on the old page.
+      const routeChanged = lastPathRef.current !== pathname;
+      lastPathRef.current = pathname;
+      timer = window.setTimeout(seek, routeChanged ? 420 : 20);
+      return () => window.clearTimeout(timer);
+    }
 
+    lastPathRef.current = pathname;
     const scrollTop = () => window.scrollTo({ top: 0, left: 0, behavior });
 
     scrollTop();

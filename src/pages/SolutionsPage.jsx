@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiBook, FiUsers, FiActivity, FiCreditCard, FiBriefcase, FiGlobe, FiFlag, FiTruck } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 import Solutions from '../sections/Solutions';
 import TechStack from '../sections/TechStack';
 import Contact from '../sections/Contact';
 import PageHero from '../components/PageHero';
 import CtaBand from '../components/CtaBand';
+import Faq from '../components/Faq';
 import SEO from '../components/SEO';
 import { buildBreadcrumbs, buildFAQ } from '../utils/seo';
 
@@ -14,7 +15,7 @@ const BREADCRUMB_SCHEMA = buildBreadcrumbs([
   { name: 'Solutions', path: '/solutions' },
 ]);
 
-const FAQ_SCHEMA = buildFAQ([
+const FAQS = [
   {
     q: 'Do you build school management systems in Tanzania?',
     a: 'Yes. We build full school management systems including student enrollment, fee management, exam results, attendance tracking, timetable management, and parent communication portals — tailored for Tanzanian schools and universities.',
@@ -35,20 +36,11 @@ const FAQ_SCHEMA = buildFAQ([
     q: 'Can you build an NGO donor and beneficiary management system?',
     a: 'Yes. We build NGO management software for donor tracking, beneficiary databases, project monitoring, grant management, impact reporting, and volunteer management.',
   },
-]);
+];
+
+const FAQ_SCHEMA = buildFAQ(FAQS);
 
 const PAGE_SCHEMA = [BREADCRUMB_SCHEMA, FAQ_SCHEMA];
-
-const SECTORS = [
-  { Icon: FiBook, label: 'Schools & universities' },
-  { Icon: FiUsers, label: 'Churches' },
-  { Icon: FiActivity, label: 'Hospitals & clinics' },
-  { Icon: FiCreditCard, label: 'SACCOs & MFIs' },
-  { Icon: FiBriefcase, label: 'Businesses' },
-  { Icon: FiGlobe, label: 'NGOs' },
-  { Icon: FiFlag, label: 'Government' },
-  { Icon: FiTruck, label: 'Logistics' },
-];
 
 export default function SolutionsPage() {
   return (
@@ -61,29 +53,21 @@ export default function SolutionsPage() {
       />
 
       <PageHero
-        crumb="Solutions"
+        crumbs={[{ label: 'Solutions' }]}
         eyebrow="Industry solutions"
         title={<>Solutions built for <span className="gradient-text">your sector</span></>}
         subtitle="Every industry has its own records, rules and customers. We start from the challenges you already face and build the system that removes them."
         actions={(
-          <Link to="/contact" className="btn btn-primary btn-lg">
-            Find Your Solution <FiArrowRight size={18} />
+          <Link to="/contact" className="btn-arrow">
+            <span className="btn-arrow__label">Find Your Solution</span>
+            <span className="btn-arrow__tile" aria-hidden="true"><FiArrowUpRight size={18} /></span>
           </Link>
-        )}
-        aside={(
-          <div className="facts-panel">
-            <div className="facts-panel__head"><span>Sectors we build for</span><span>08</span></div>
-            <ul className="sector-grid">
-              {SECTORS.map(({ Icon, label }) => (
-                <li key={label}><span className="icon-tile"><Icon size={16} aria-hidden="true" /></span>{label}</li>
-              ))}
-            </ul>
-          </div>
         )}
       />
 
       <Solutions />
       <TechStack />
+      <Faq items={FAQS} title={<>Sector questions, <span>answered</span></>} />
       <CtaBand />
       <Contact />
     </motion.div>

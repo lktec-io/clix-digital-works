@@ -1,6 +1,6 @@
 .legal-page {
   min-height: 100vh;
-  padding-top: calc(var(--navbar-height) + var(--space-4xl));
+  padding-top: calc(var(--header-full) + var(--space-4xl));
   padding-bottom: var(--space-5xl);
   position: relative;
   overflow: hidden;
@@ -12,8 +12,8 @@
   top: 0;
   inset-inline: 0;
   height: 400px;
-  background: radial-gradient(ellipse at 60% 0%, rgba(59, 125, 255, 0.06) 0%, transparent 60%),
-              radial-gradient(ellipse at 20% 30%, rgba(25, 195, 155, 0.04) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 60% 0%, rgba(34, 197, 94, 0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 30%, rgba(74, 222, 128, 0.04) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -135,7 +135,7 @@
   color: var(--secondary);
   margin-bottom: var(--space-md);
   padding-bottom: var(--space-sm);
-  border-bottom: 1px solid rgba(25, 195, 155, 0.2);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.2);
 }
 
 .sitemap-col ul {
@@ -171,7 +171,7 @@
   }
 
   .legal-page {
-    padding-top: calc(var(--navbar-height) + var(--space-2xl));
+    padding-top: calc(var(--header-full) + var(--space-2xl));
     padding-bottom: var(--space-4xl);
   }
 }
@@ -182,7 +182,7 @@
   }
 
   .legal-page {
-    padding-top: calc(var(--navbar-height) + var(--space-xl));
+    padding-top: calc(var(--header-full) + var(--space-xl));
     padding-bottom: var(--space-3xl);
   }
 
@@ -201,7 +201,7 @@
 
 @media (max-width: 360px) {
   .legal-page {
-    padding-top: calc(var(--navbar-height) + var(--space-md));
+    padding-top: calc(var(--header-full) + var(--space-md));
     padding-bottom: var(--space-2xl);
   }
 

@@ -1,0 +1,178 @@
+/* =============================================================
+   ABOUT INTRO + PILLARS (Vision / Mission / Motto)
+   Text-led company presentation — no photography by design.
+   Pillar and value cards are shared with /about.
+   ============================================================= */
+
+.aintro { position: relative; overflow: hidden; overflow: clip; }
+
+.aintro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.aintro-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.aintro-copy .section-title { margin-bottom: 1.25rem; }
+.aintro-text { color: var(--text-secondary); line-height: 1.75; margin-bottom: 1rem; max-width: 600px; }
+
+.aintro-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.aintro-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.aintro-facts svg { color: var(--accent); }
+
+/* Navy figures panel with technical line work. */
+.aintro-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #10284F 0%, #0A1A35 100%);
+  color: #F1F5FA;
+  box-shadow: 0 30px 60px -30px rgba(10, 26, 53, 0.55);
+}
+
+.aintro-panel__lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' fill='none' stroke='%2322C55E' stroke-opacity='.25' stroke-width='1.2'%3E%3Cpath d='M360 30H250l-26 26h-80'/%3E%3Cpath d='M360 90h-60l-30 30H180'/%3E%3Cpath d='M0 210h80l20-20h70'/%3E%3Ccircle cx='144' cy='56' r='4'/%3E%3Ccircle cx='180' cy='120' r='4'/%3E%3Ccircle cx='170' cy='190' r='4'/%3E%3C/svg%3E") no-repeat right top;
+}
+
+.aintro-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.aintro-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: rgba(10, 26, 53, 0.92);
+}
+
+.aintro-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #fff;
+}
+
+.aintro-stat__value em { font-style: normal; color: #4ADE80; }
+
+.aintro-stat__label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B4C0D3;
+}
+
+.aintro-panel__note { position: relative; margin-top: 1.25rem; font-size: 0.92rem; line-height: 1.65; color: #B4C0D3; }
+
+/* ---- Pillars ---- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.pillar {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.75rem 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0.25);
+  transform-origin: top;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.pillar:hover::before { transform: scaleY(1); }
+
+.pillar__icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+}
+
+.pillar__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.pillar__text { font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); }
+
+/* Quarter-circle corner accent (the reference card motif). */
+.pillar__corner {
+  position: absolute;
+  right: -34px;
+  bottom: -34px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 14px solid var(--accent-dim);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.pillar:hover .pillar__corner { transform: scale(1.15); }
+
+@media (max-width: 960px) {
+  .aintro-grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .aintro-stat { padding: 1rem; }
+}

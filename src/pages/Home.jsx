@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion';
 import Hero from '../sections/Hero';
-import Services from '../sections/Services';
-import Solutions from '../sections/Solutions';
+import ServicesShowcase from '../sections/ServicesShowcase';
+import AboutIntro from '../sections/AboutIntro';
+import SectorGrid from '../sections/SectorGrid';
+import WorkDeck from '../sections/WorkDeck';
+import Newsroom from '../sections/Newsroom';
 import WhyChooseUs from '../sections/WhyChooseUs';
-import TechStack from '../sections/TechStack';
-import Portfolio from '../sections/Portfolio';
-import Process from '../sections/Process';
-import Testimonials from '../sections/Testimonials';
-import BlogPreview from '../sections/BlogPreview';
+import Mindset from '../sections/Mindset';
 import Contact from '../sections/Contact';
 import CtaBand from '../components/CtaBand';
 import SEO from '../components/SEO';
@@ -17,10 +16,10 @@ const BREADCRUMB_SCHEMA = buildBreadcrumbs([
   { name: 'Home', path: '/' },
 ]);
 
-/* Rhythm: dark hero → light services → dark work → light industries →
-   dark capabilities → light "why" → dark process → light reviews →
-   dark articles → CTA → light contact. Light and dark alternate so each
-   section reads as its own chapter. */
+/* Home, in the reference's order: hero slider → services carousel panel →
+   who we are → sector solutions → selected work → insights → why Clix →
+   video stories → call to action → contact. Navy and light bands alternate
+   so each section reads as its own chapter. */
 export default function Home() {
   return (
     <motion.div
@@ -36,14 +35,13 @@ export default function Home() {
         schema={BREADCRUMB_SCHEMA}
       />
       <Hero />
-      <Services compact />
-      <Portfolio compact />
-      <Solutions />
-      <TechStack />
+      <ServicesShowcase />
+      <AboutIntro />
+      <SectorGrid />
+      <WorkDeck />
+      <Newsroom />
       <WhyChooseUs />
-      <Process />
-      <Testimonials />
-      <BlogPreview />
+      <Mindset />
       <CtaBand />
       <Contact />
     </motion.div>

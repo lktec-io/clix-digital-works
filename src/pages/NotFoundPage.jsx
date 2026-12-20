@@ -9,7 +9,7 @@ const QUICK_LINKS = [
   { label: 'Solutions', path: '/solutions' },
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'About', path: '/about' },
-  { label: 'Blog', path: '/blog' },
+  { label: 'Insights', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ];
 

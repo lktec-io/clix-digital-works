@@ -295,15 +295,15 @@
 .pv-line-strong { fill: rgba(255, 255, 255, 0.22); }
 .pv-accent { fill: var(--pv-accent); }
 .pv-accent-soft { fill: color-mix(in srgb, var(--pv-accent) 30%, transparent); }
-.pv-teal { fill: #19C39B; }
-.pv-teal-soft { fill: rgba(25, 195, 155, 0.28); }
+.pv-teal { fill: #4ADE80; }
+.pv-teal-soft { fill: rgba(74, 222, 128, 0.28); }
 .pv-spark { fill: none; stroke: var(--pv-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pv-ring { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 12; }
 .pv-ring-fill { fill: none; stroke: var(--pv-accent); stroke-width: 12; stroke-dasharray: 62 100; transform: rotate(-90deg); transform-origin: 157px 100px; }
-.pv-ring-fill--b { stroke: #3B7DFF; stroke-dasharray: 22 100; stroke-dashoffset: -62; }
+.pv-ring-fill--b { stroke: #22C55E; stroke-dasharray: 22 100; stroke-dashoffset: -62; }
 .pv-paper { fill: #E9EEF5; }
 .pv-ink { fill: #9AA8BC; }
-.pv-scan { fill: rgba(59, 125, 255, 0.14); stroke: #3B7DFF; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pv-scan { fill: rgba(34, 197, 94, 0.14); stroke: #22C55E; stroke-width: 1.5; stroke-dasharray: 4 3; }
 .pv-flow { stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
 .pv-flow-head { stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; fill: none; stroke-linecap: round; }
 
@@ -345,4 +345,139 @@
   .portfolio-filters { justify-content: center; }
   .filter-btn { padding: 8px 12px; }
   .portfolio-cta .btn { flex: 1 1 100%; }
+}
+
+/* ---- v3: search, compact cards, details modal ---- */
+.work-search {
+  position: relative;
+  max-width: 560px;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 18px;
+}
+
+.work-search__icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+.work-search__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 48px 0 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.work-search__input::placeholder { color: var(--text-muted); }
+.work-search__input:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.07); box-shadow: 0 0 0 3px var(--accent-dim); }
+.work-search__input::-webkit-search-cancel-button { display: none; }
+
+.work-search__clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
+.work-search__clear:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+
+.work-search + .portfolio-filters { justify-content: center; }
+
+.work-card__problem { font-size: 0.92rem; line-height: 1.6; color: var(--text-secondary); margin: 4px 0 14px; }
+.work-card__open { margin-top: auto; align-self: flex-start; }
+.work-card__caps { margin-bottom: 18px; }
+
+.work-empty { margin-top: 24px; text-align: center; color: var(--text-secondary); }
+.work-empty button { color: var(--accent-bright); font-weight: 600; text-decoration: underline; }
+
+/* Modal */
+.pmodal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 10, 22, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.pmodal__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  width: min(1020px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--navy-850);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+}
+
+.pmodal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(6, 18, 41, 0.8);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.pmodal__close:hover { background: var(--accent-deep); }
+
+.pmodal__visual { position: relative; min-width: 0; overflow: hidden; background: var(--navy-900); }
+/* width pinned: with aspect-ratio + height:100% the box would otherwise
+   size its width off the row height and spill over the text column. */
+.pmodal__visual .pv { width: 100%; height: 100%; min-height: 280px; aspect-ratio: auto; border-radius: 0; }
+/* bottom-right: clear of the close button (top-right) and the illustration label (bottom-left) */
+.pmodal__visual .work-card__badge { top: auto; bottom: 14px; right: 14px; }
+
+.pmodal__body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.pmodal__cat { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-bright); }
+.site .pmodal__title { font-family: var(--font-display); font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em; padding-right: 40px; }
+
+.pmodal__story { display: grid; gap: 14px; }
+.pmodal__story h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-family: var(--font-primary); font-size: 0.86rem; font-weight: 700; letter-spacing: 0; color: var(--text-primary); }
+.pmodal__story h3 svg { color: var(--accent-bright); }
+.pmodal__story p { font-size: 0.94rem; line-height: 1.65; color: var(--text-secondary); }
+
+.pmodal__impact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green-300);
+}
+
+.pmodal__caps { display: flex; flex-wrap: wrap; gap: 6px; }
+
+@media (max-width: 760px) {
+  .pmodal { padding: 10px; align-items: flex-end; }
+  .pmodal__panel { grid-template-columns: 1fr; max-height: calc(100dvh - 20px); }
+  .pmodal__visual .pv { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
 }

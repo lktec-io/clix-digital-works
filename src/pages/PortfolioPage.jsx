@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 import Portfolio from '../sections/Portfolio';
 import WhyChooseUs from '../sections/WhyChooseUs';
 import Contact from '../sections/Contact';
@@ -25,13 +25,14 @@ export default function PortfolioPage() {
       />
 
       <PageHero
-        crumb="Portfolio"
-        eyebrow="Our work"
+        crumbs={[{ label: 'Portfolio' }]}
+        eyebrow="Products & portfolio"
         title={<>Projects we're <span className="gradient-text">proud of</span></>}
         subtitle="The systems, websites and digital solutions we have built for organisations across Tanzania — the problem each one solved, and what it changed."
         actions={(
-          <Link to="/contact" className="btn btn-primary btn-lg">
-            Start Your Project <FiArrowRight size={18} />
+          <Link to="/contact" className="btn-arrow">
+            <span className="btn-arrow__label">Start Your Project</span>
+            <span className="btn-arrow__tile" aria-hidden="true"><FiArrowUpRight size={18} /></span>
           </Link>
         )}
       />

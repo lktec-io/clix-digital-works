@@ -1,228 +1,120 @@
 /* =============================================================
-   ABOUT — hero collage, story, team
+   ABOUT — text-led company page (no photography by design).
+   Vision/Mission/Motto cards come from aboutintro.css.
    ============================================================= */
 
-/* ---- Hero collage ---- */
-.about-collage {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px;
-  aspect-ratio: 1 / 0.95;
-}
-
-.about-collage__item {
-  position: relative;
-  margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
-}
-
-.about-collage__item--1 { grid-row: 1 / span 2; }
-
-.about-collage__item figcaption {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
+.about-chips {
   display: flex;
-  flex-direction: column;
-  padding: 9px 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1.75rem;
+}
+
+.about-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
   border-radius: var(--radius-md);
-  background: rgba(5, 9, 18, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.about-collage__item figcaption strong { font-size: 0.86rem; color: #fff; font-weight: 600; }
-.about-collage__item figcaption span { font-size: 0.74rem; color: #B8C4D6; }
-
-/* ---- Story ---- */
-.about-story {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.about-story__copy p {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 18px;
-}
-
-.about-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 30px;
-  border: 1px solid var(--paper-200);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.about-fact {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 18px;
   background: var(--paper-50);
-}
-
-.about-fact + .about-fact { border-left: 1px solid var(--paper-200); }
-.about-fact svg { color: var(--accent); margin-bottom: 6px; }
-
-.about-fact dt {
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.about-fact dd {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.02rem;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-.about-values {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.about-chips svg { color: var(--accent); }
 
-.about-values__label {
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
+/* ---- Core values ---- */
+.values { position: relative; overflow: hidden; overflow: clip; }
+.values__intro { margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
 
-.value-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding: 22px 22px 22px 20px;
-  border: 1px solid var(--paper-200);
-  border-radius: var(--radius-lg);
-  background: var(--paper-50);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
-.value-card:hover { border-color: var(--paper-300); background: var(--paper); box-shadow: var(--shadow-md); }
-
-.value-card__num {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  font-size: 0.66rem;
-  color: var(--paper-300);
-}
-
-.value-card__title {
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 4px;
-}
-
-.value-card__desc {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* ---- Team ---- */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.team-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--paper-200);
+.value-tile {
+  position: relative;
+  padding: 28px 26px;
   border-radius: var(--radius-lg);
   background: var(--paper);
-  overflow: hidden;
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: border-color 0.25s, box-shadow 0.3s var(--ease-out);
 }
 
-.team-card:hover { box-shadow: var(--shadow-lg); border-color: var(--paper-300); }
+.value-tile:hover { border-color: var(--accent-line); box-shadow: var(--shadow-md); }
 
-.team-card__photo {
-  aspect-ratio: 4 / 4.2;
-  overflow: hidden;
-  border-bottom: 1px solid var(--paper-200);
+.value-tile__icon {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  background: var(--accent-dim);
+  transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
 }
 
-.team-card:hover .team-photo__img { transform: scale(1.04); }
+.value-tile:hover .value-tile__icon { background: var(--accent-deep); color: #fff; transform: rotate(-6deg); }
 
-.team-card__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 20px 22px 22px;
-}
-
-.team-card__role {
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
+.value-tile__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--secondary);
-  margin-bottom: 6px;
-}
-
-.team-card__name {
-  font-size: 1.2rem;
-  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
 
-.team-card__bio {
-  flex: 1;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
+.value-tile__text { font-size: 0.93rem; line-height: 1.65; color: var(--text-secondary); }
+
+/* ---- Team teaser (names and roles only) ---- */
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
 }
 
-.team-card__skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.person {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--navy-800);
+  border: 1px solid var(--border);
 }
 
-.team-card__skills .chip { background: var(--paper-50); font-size: 0.74rem; }
-
-/* ---- Responsive ---- */
-@media (max-width: 1024px) {
-  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-story { grid-template-columns: 1fr; }
+.person__mono {
+  grid-row: 1 / 3;
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(140deg, #16A34A, #0E6B35);
 }
+
+.person__name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--text-primary); }
+.person__roles { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
 
 @media (max-width: 960px) {
-  .about-collage { max-width: 560px; }
+  .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 640px) {
-  .team-grid { grid-template-columns: 1fr; gap: 16px; }
-  .team-card__photo { aspect-ratio: 4 / 3.6; }
-  .about-facts { grid-template-columns: 1fr; }
-  .about-fact + .about-fact { border-left: 0; border-top: 1px solid var(--paper-200); }
-  .about-collage { gap: 10px; }
-  .about-collage__item figcaption { left: 6px; right: 6px; bottom: 6px; padding: 7px 9px; }
-  .about-collage__item figcaption strong { font-size: 0.78rem; }
-  .about-collage__item figcaption span { font-size: 0.68rem; }
+@media (max-width: 600px) {
+  .values-grid { grid-template-columns: 1fr; }
 }

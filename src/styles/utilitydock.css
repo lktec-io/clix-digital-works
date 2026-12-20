@@ -1,0 +1,71 @@
+/* Right-edge quick-contact dock (desktop). */
+.udock {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: calc(var(--z-navbar) - 2);
+}
+
+.udock ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 26, 53, 0.86);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.udock__btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  transition: background var(--transition-fast), color var(--transition-fast), transform 0.2s var(--ease-out);
+}
+
+.udock__btn:hover,
+.udock__btn:focus-visible {
+  background: var(--accent-deep);
+  color: #fff;
+  transform: translateX(-2px);
+}
+
+.udock__btn--wa { background: var(--accent-deep); color: #fff; }
+.udock__btn--wa:hover { background: #138A45; }
+
+/* Label slides out to the left of the button. */
+.udock__label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  translate: 6px -50%;
+  padding: 7px 11px;
+  border-radius: var(--radius-md);
+  background: var(--navy-800);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), translate 0.2s var(--ease-out);
+}
+
+.udock__btn:hover .udock__label,
+.udock__btn:focus-visible .udock__label { opacity: 1; translate: 0 -50%; }
+
+/* Shown only where the page gutter is wide enough that it never covers content. */
+@media (max-width: 1339px) {
+  .udock { display: none; }
+}

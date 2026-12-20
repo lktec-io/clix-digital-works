@@ -1,0 +1,109 @@
+/* SECTOR GRID — home overview of the eight sector solutions. */
+.sectors { position: relative; overflow: hidden; overflow: clip; }
+
+.sectors__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(34, 197, 94, 0.08), transparent 70%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+
+.sector-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sector-tiles > li { min-width: 0; }
+
+.sector-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 190px;
+  padding: 22px 20px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--navy-800);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), border-color 0.25s, background 0.3s;
+}
+
+/* Green wash rises from the bottom on hover. */
+.sector-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(34, 197, 94, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.sector-tile { isolation: isolate; }
+.sector-tile:hover,
+.sector-tile:focus-visible { transform: translateY(-4px); border-color: var(--accent-line); }
+.sector-tile:hover::before,
+.sector-tile:focus-visible::before { opacity: 1; }
+
+.sector-tile__num { position: absolute; top: 18px; right: 20px; font-size: 0.72rem; color: var(--text-muted); }
+
+.sector-tile__icon {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+}
+
+.sector-tile__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sector-tile__tag { font-size: 0.85rem; color: var(--text-secondary); }
+
+.sector-tile__go {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: #fff;
+  background: var(--accent-deep);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.3s var(--ease-out);
+}
+
+.sector-tile:hover .sector-tile__go,
+.sector-tile:focus-visible .sector-tile__go { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  .sector-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .sector-tiles { grid-template-columns: 1fr; }
+  .sector-tile { min-height: 0; }
+  .sector-tile__go { opacity: 1; transform: none; }
+}

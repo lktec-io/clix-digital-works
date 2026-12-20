@@ -1,0 +1,81 @@
+import {
+  FiBook, FiUsers, FiActivity, FiCreditCard,
+  FiBriefcase, FiGlobe, FiFlag, FiTruck,
+} from 'react-icons/fi';
+
+/* Sector solutions — content unchanged from the previous site. `id` is the
+   URL hash on /solutions (/solutions#saccos opens that sector's tab). */
+export const SOLUTIONS = [
+  {
+    id: 'schools',
+    Icon: FiBook,
+    title: 'Schools & Universities',
+    tagline: 'Smart Education Management',
+    problem: 'Manual enrollment, scattered records, inefficient communication between staff, students, and parents.',
+    solution: 'A complete school management system with student enrollment, grades tracking, attendance, fee management, and parent portals.',
+    features: ['Student Information System', 'Online Fee Payment', 'Timetable Management', 'Parent Communication Portal', 'Exam & Results Management', 'Library System'],
+  },
+  {
+    id: 'churches',
+    Icon: FiUsers,
+    title: 'Churches & Religious Orgs',
+    tagline: 'Digital Ministry Management',
+    problem: 'Poor member tracking, disorganized tithe/offering records, no communication system for congregation.',
+    solution: 'A church management system for member registration, contribution tracking, event scheduling, and digital communication.',
+    features: ['Member Registry', 'Tithe & Offering Tracking', 'Event Management', 'Group & Cell Management', 'SMS/Email Broadcasts', 'Financial Reports'],
+  },
+  {
+    id: 'hospitals',
+    Icon: FiActivity,
+    title: 'Hospitals & Clinics',
+    tagline: 'Healthcare Information Systems',
+    problem: 'Paper-based patient records, appointment chaos, billing errors, and no inventory control for medical supplies.',
+    solution: 'An integrated hospital management platform covering patient records, appointments, billing, pharmacy, and lab management.',
+    features: ['Electronic Patient Records', 'Appointment Booking', 'Pharmacy Management', 'Lab Result System', 'Billing & Insurance', 'Doctor Dashboard'],
+  },
+  {
+    id: 'saccos',
+    Icon: FiCreditCard,
+    title: 'SACCOs & MFIs',
+    tagline: 'Financial Cooperative Systems',
+    problem: 'Slow loan processing, manual savings records, no mobile access, difficult reporting for regulators.',
+    solution: 'A full-featured SACCO management system with member savings, loans, shares, dividend computation, and regulatory reports.',
+    features: ['Member Management', 'Savings & Deposits', 'Loan Processing', 'Share Capital', 'Dividend Computation', 'Regulatory Reporting'],
+  },
+  {
+    id: 'businesses',
+    Icon: FiBriefcase,
+    title: 'Businesses & Enterprises',
+    tagline: 'End-to-End Business Software',
+    problem: 'Fragmented tools, no real-time data, poor inventory control, and disconnected departments.',
+    solution: 'Custom ERP systems, POS solutions, and business automation tools that connect every part of your operation.',
+    features: ['Inventory Management', 'POS System', 'HR & Payroll', 'CRM', 'Financial Accounting', 'Business Analytics'],
+  },
+  {
+    id: 'ngos',
+    Icon: FiGlobe,
+    title: 'NGOs & Non-Profits',
+    tagline: 'Impact Management Systems',
+    problem: 'Difficulty tracking project impact, donor management, beneficiary records, and grant reporting.',
+    solution: 'NGO management software for donor tracking, beneficiary management, project monitoring, and automated impact reports.',
+    features: ['Donor Management', 'Project Tracking', 'Beneficiary Database', 'Grant Management', 'Impact Reporting', 'Volunteer Management'],
+  },
+  {
+    id: 'government',
+    Icon: FiFlag,
+    title: 'Government Institutions',
+    tagline: 'Digital Government Solutions',
+    problem: 'Paper-based processes, citizen service delays, lack of transparency, and poor inter-department communication.',
+    solution: 'E-government platforms, digital service portals, document management systems, and citizen engagement tools.',
+    features: ['Citizen Service Portal', 'Document Management', 'Service Request Tracking', 'Inter-dept Communication', 'Public Records', 'Reporting & Analytics'],
+  },
+  {
+    id: 'logistics',
+    Icon: FiTruck,
+    title: 'Logistics Companies',
+    tagline: 'Smart Logistics Platforms',
+    problem: 'No real-time tracking, manual dispatch, poor route optimization, and difficult customer updates.',
+    solution: 'Fleet management, shipment tracking, route optimization, and customer notification systems for logistics businesses.',
+    features: ['Fleet Tracking (GPS)', 'Shipment Management', 'Route Optimization', 'Customer Notifications', 'Driver Management', 'Delivery Analytics'],
+  },
+];

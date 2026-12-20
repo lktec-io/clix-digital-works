@@ -1,92 +1,23 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import {
-  FiArrowRight, FiCheck, FiAlertCircle, FiTool,
-  FiBook, FiUsers, FiActivity, FiCreditCard,
-  FiBriefcase, FiGlobe, FiFlag, FiTruck,
-} from 'react-icons/fi';
+import { Link, useLocation } from 'react-router-dom';
+import { SOLUTIONS } from '../data/solutions';
+import { FiArrowRight, FiCheck, FiAlertCircle, FiTool } from 'react-icons/fi';
 import { Reveal } from '../components/Reveal';
 import { EASE } from '../utils/motion';
 import '../styles/solutions.css';
 
-const SOLUTIONS = [
-  {
-    id: 'schools',
-    Icon: FiBook,
-    title: 'Schools & Universities',
-    tagline: 'Smart Education Management',
-    problem: 'Manual enrollment, scattered records, inefficient communication between staff, students, and parents.',
-    solution: 'A complete school management system with student enrollment, grades tracking, attendance, fee management, and parent portals.',
-    features: ['Student Information System', 'Online Fee Payment', 'Timetable Management', 'Parent Communication Portal', 'Exam & Results Management', 'Library System'],
-  },
-  {
-    id: 'churches',
-    Icon: FiUsers,
-    title: 'Churches & Religious Orgs',
-    tagline: 'Digital Ministry Management',
-    problem: 'Poor member tracking, disorganized tithe/offering records, no communication system for congregation.',
-    solution: 'A church management system for member registration, contribution tracking, event scheduling, and digital communication.',
-    features: ['Member Registry', 'Tithe & Offering Tracking', 'Event Management', 'Group & Cell Management', 'SMS/Email Broadcasts', 'Financial Reports'],
-  },
-  {
-    id: 'hospitals',
-    Icon: FiActivity,
-    title: 'Hospitals & Clinics',
-    tagline: 'Healthcare Information Systems',
-    problem: 'Paper-based patient records, appointment chaos, billing errors, and no inventory control for medical supplies.',
-    solution: 'An integrated hospital management platform covering patient records, appointments, billing, pharmacy, and lab management.',
-    features: ['Electronic Patient Records', 'Appointment Booking', 'Pharmacy Management', 'Lab Result System', 'Billing & Insurance', 'Doctor Dashboard'],
-  },
-  {
-    id: 'saccos',
-    Icon: FiCreditCard,
-    title: 'SACCOs & MFIs',
-    tagline: 'Financial Cooperative Systems',
-    problem: 'Slow loan processing, manual savings records, no mobile access, difficult reporting for regulators.',
-    solution: 'A full-featured SACCO management system with member savings, loans, shares, dividend computation, and regulatory reports.',
-    features: ['Member Management', 'Savings & Deposits', 'Loan Processing', 'Share Capital', 'Dividend Computation', 'Regulatory Reporting'],
-  },
-  {
-    id: 'businesses',
-    Icon: FiBriefcase,
-    title: 'Businesses & Enterprises',
-    tagline: 'End-to-End Business Software',
-    problem: 'Fragmented tools, no real-time data, poor inventory control, and disconnected departments.',
-    solution: 'Custom ERP systems, POS solutions, and business automation tools that connect every part of your operation.',
-    features: ['Inventory Management', 'POS System', 'HR & Payroll', 'CRM', 'Financial Accounting', 'Business Analytics'],
-  },
-  {
-    id: 'ngos',
-    Icon: FiGlobe,
-    title: 'NGOs & Non-Profits',
-    tagline: 'Impact Management Systems',
-    problem: 'Difficulty tracking project impact, donor management, beneficiary records, and grant reporting.',
-    solution: 'NGO management software for donor tracking, beneficiary management, project monitoring, and automated impact reports.',
-    features: ['Donor Management', 'Project Tracking', 'Beneficiary Database', 'Grant Management', 'Impact Reporting', 'Volunteer Management'],
-  },
-  {
-    id: 'government',
-    Icon: FiFlag,
-    title: 'Government Institutions',
-    tagline: 'Digital Government Solutions',
-    problem: 'Paper-based processes, citizen service delays, lack of transparency, and poor inter-department communication.',
-    solution: 'E-government platforms, digital service portals, document management systems, and citizen engagement tools.',
-    features: ['Citizen Service Portal', 'Document Management', 'Service Request Tracking', 'Inter-dept Communication', 'Public Records', 'Reporting & Analytics'],
-  },
-  {
-    id: 'logistics',
-    Icon: FiTruck,
-    title: 'Logistics Companies',
-    tagline: 'Smart Logistics Platforms',
-    problem: 'No real-time tracking, manual dispatch, poor route optimization, and difficult customer updates.',
-    solution: 'Fleet management, shipment tracking, route optimization, and customer notification systems for logistics businesses.',
-    features: ['Fleet Tracking (GPS)', 'Shipment Management', 'Route Optimization', 'Customer Notifications', 'Driver Management', 'Delivery Analytics'],
-  },
-];
-
 export default function Solutions() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  /* /solutions#saccos (from the menus) opens that sector. Derived during
+     render so a hash change on the same page re-selects without an effect. */
+  const { hash } = useLocation();
+  const hashIndex = SOLUTIONS.findIndex(s => '#' + s.id === hash);
+  const [activeIndex, setActiveIndex] = useState(hashIndex >= 0 ? hashIndex : 0);
+  const [lastHash, setLastHash] = useState(hash);
+  if (hash !== lastHash) {
+    setLastHash(hash);
+    if (hashIndex >= 0) setActiveIndex(hashIndex);
+  }
   const tabRefs = useRef([]);
   const active = SOLUTIONS[activeIndex];
 

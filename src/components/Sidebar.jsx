@@ -1,21 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiArrowRight, FiPhone, FiMail, FiMessageCircle } from 'react-icons/fi';
+import { FiArrowRight, FiPhone, FiMail, FiMessageCircle, FiChevronDown } from 'react-icons/fi';
+import { NAV, isNavActive } from '../data/navigation';
 import COMPANY from '../config/company';
 import '../styles/sidebar.css';
 
-/* Same routes and labels as the desktop navbar — this is the same navigation,
-   laid out for a phone, not a second information architecture. */
-const navItems = [
-  { label: 'Home',      path: '/' },
-  { label: 'Services',  path: '/services' },
-  { label: 'Solutions', path: '/solutions' },
-  { label: 'Portfolio', path: '/portfolio' },
-  { label: 'About',     path: '/about' },
-  { label: 'Blog',      path: '/blog' },
-  { label: 'Contact',   path: '/contact' },
-];
+/* The same navigation as the desktop header (data/navigation.js): sections
+   with a menu expand in place to show their destinations. */
 
 /* One short transition for the whole panel. No per-item stagger: at this size
    the list is read in a glance, and staggering it only delays the tap. */
@@ -34,6 +26,7 @@ const scrimVariants = {
 export default function Sidebar({ open, onClose }) {
   const location = useLocation();
   const panelRef = useRef(null);
+  const [expanded, setExpanded] = useState(null);
   const restoreFocusRef = useRef(null);
 
   /* Lock body scroll while open, preserving the underlying offset so closing
@@ -151,19 +144,53 @@ export default function Sidebar({ open, onClose }) {
           >
             <nav className="mnav-nav" aria-label="Primary">
               <ul role="list">
-                {navItems.map(({ label, path }) => {
-                  const isActive = location.pathname === path;
+                {NAV.map(item => {
+                  const isActive = isNavActive(item, location.pathname);
+                  const isOpen = expanded === item.label;
+                  const subId = `mnav-sub-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
                   return (
-                    <li key={path}>
-                      <Link
-                        to={path}
-                        className={`mnav-link${isActive ? ' is-active' : ''}`}
-                        onClick={onClose}
-                        aria-current={isActive ? 'page' : undefined}
-                      >
-                        <span className="mnav-link__label">{label}</span>
-                        <FiArrowRight className="mnav-link__chevron" size={14} aria-hidden="true" />
-                      </Link>
+                    <li key={item.label} className={`mnav-item${isOpen ? ' is-open' : ''}`}>
+                      <div className="mnav-row">
+                        <Link
+                          to={item.path}
+                          className={`mnav-link${isActive ? ' is-active' : ''}`}
+                          onClick={onClose}
+                          aria-current={location.pathname === item.path ? 'page' : undefined}
+                        >
+                          <span className="mnav-link__label">{item.label}</span>
+                          {!item.menu && <FiArrowRight className="mnav-link__chevron" size={14} aria-hidden="true" />}
+                        </Link>
+                        {item.menu && (
+                          <button
+                            type="button"
+                            className="mnav-toggle"
+                            aria-expanded={isOpen}
+                            aria-controls={subId}
+                            aria-label={`Show ${item.label} pages`}
+                            onClick={() => setExpanded(isOpen ? null : item.label)}
+                          >
+                            <FiChevronDown size={16} aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                      <AnimatePresence initial={false}>
+                        {item.menu && isOpen && (
+                          <motion.ul
+                            id={subId}
+                            className="mnav-sub"
+                            role="list"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+                            exit={{ height: 0, opacity: 0, transition: { duration: 0.16 } }}
+                          >
+                            {item.menu.items.map(it => (
+                              <li key={it.path}>
+                                <Link to={it.path} className="mnav-sub__link" onClick={onClose}>{it.label}</Link>
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
                     </li>
                   );
                 })}

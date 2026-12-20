@@ -12,12 +12,14 @@ import Navbar                 from './components/Navbar';
 import Footer                 from './components/Footer';
 import QuoteModal             from './components/QuoteModal';
 import NewsletterBanner       from './components/NewsletterBanner';
+import UtilityDock            from './components/UtilityDock';
 
 import Home           from './pages/Home';
 import ServicesPage   from './pages/ServicesPage';
 import SolutionsPage  from './pages/SolutionsPage';
 import PortfolioPage  from './pages/PortfolioPage';
 import AboutPage      from './pages/AboutPage';
+import TeamPage       from './pages/TeamPage';
 import BlogPage       from './pages/BlogPage';
 import ContactPage    from './pages/ContactPage';
 import PrivacyPage    from './pages/PrivacyPage';
@@ -115,6 +117,7 @@ function AppRoutes() {
                 <Route path="/solutions" element={<SolutionsPage />} />
                 <Route path="/portfolio" element={<PortfolioPage />} />
                 <Route path="/about"     element={<AboutPage />} />
+                <Route path="/team"      element={<TeamPage />} />
                 <Route path="/blog"      element={<BlogPage />} />
                 <Route path="/contact"   element={<ContactPage />} />
                 <Route path="/privacy"   element={<PrivacyPage />} />
@@ -127,6 +130,7 @@ function AppRoutes() {
           <NewsletterBanner />
           <Footer />
           <ScrollToTop />
+          <UtilityDock />
           <QuoteModal />
         </div>
       )}
