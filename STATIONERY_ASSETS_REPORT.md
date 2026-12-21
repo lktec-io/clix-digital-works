@@ -222,3 +222,61 @@ Every route goes through `requireAuth` (the existing admin JWT) plus a `role ===
 - **QR base URL.** If the admin ever moves to another domain, set `ADMIN_APP_URL` before registering assets. Labels already printed keep their original URL by design.
 - **Category list.** Categories are a fixed list (12 values in `server/constants/stationery.js`). Adding one is a one-line change, with no migration.
 - **Purchase cost for batches** is recorded for the whole batch; for multi-unit registrations it is recorded per unit.
+
+---
+
+## Update 2026-12-21 — automatic label print layout
+
+**Why labels printed oversized and on separate pages:**
+- The labels page asked for a 50 × 100 mm page per label, using `@page`.
+- On an ordinary A4 office printer Chrome can't use that paper size. It falls back to the printer's own paper (A4) and scales each page to fit it.
+- Result: every label was enlarged to fill a whole A4 sheet, and each label got its own sheet.
+- Everything was still one print job in one tab; the code never opened extra windows.
+- There is no Excel export for labels. Printing is browser-only, so no Excel code was involved or changed.
+
+**What changed** (only `src/pages/admin/stationery/AdminStationeryLabels.jsx` and `src/styles/stationery.css`):
+
+The labels page now has two layouts:
+
+**A4 paper (the default)**
+- Sets an A4 page with no margins (`@page { size: 210mm 297mm; margin: 0 }`).
+- Labels are placed at actual size, 8 per sheet (4 across × 2 down), starting 5 mm from the paper edge.
+- Dashed cut lines separate labels, and each sheet has a small footer with the sheet number and ID range.
+- Every office printer has A4, so the browser prints at 100% with nothing to set.
+- Pages: 1 label → 1 sheet, 5 → 1, 10 → 2, 20 → 3. No blank trailing page.
+
+**Label printer**
+- One 50 × 100 mm page per label, as before, for a real label printer.
+
+**Behaviour**
+- The page remembers the layout you used last in this browser.
+- The on-screen preview is the same 210 × 297 mm sheet the printer receives. On phones it scrolls sideways rather than shrinking.
+
+**Tests** (headless Chrome, isolated test database):
+
+| Labels | A4 paper: sheets (labels per sheet) | Label printer: pages |
+|---|---|---|
+| 1 | 1 (1) | 1 |
+| 5 | 1 (5) | 5 |
+| 10 | 2 (8 / 2) | 10 |
+| 20 | 3 (8 / 8 / 4) | 20 |
+
+- Every label measured 50.00 × 100.00 mm in both layouts.
+- Nothing was clipped, and labels printed in the order selected.
+- The logo appeared on every label.
+- The print output hid the toolbar, help text, buttons, sidebar and tables.
+- PDF page sizes:
+  - A4 paper: 209.9 × 297.0 mm.
+  - Label printer: 50.1 × 99.8 mm.
+  - The small differences come from Chrome rounding PDF sizes to whole points.
+- The QR code of label 20 decoded correctly, including at one-third resolution.
+- No new tabs or windows were opened, and there were no console errors.
+- At 390 px wide the page has no sideways overflow.
+- Lint: 46 problems, the same as before. Build: passes.
+
+**Limits that a web page can't control:**
+- Chrome's print dialog remembers your previous choices. If someone once picked *Scale: Fit to page* or *Custom*, set it back to *Default* one time; it then stays.
+- Some printer drivers have their own "fit to paper" setting that overrides the page.
+- The label-printer layout depends on the driver offering 50 × 100 mm paper.
+- Safari applies `@page` sizes less reliably than Chrome and Edge. Use Chrome or Edge.
+- No physical printer was tested.
